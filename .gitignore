@@ -1,0 +1,14 @@
+# Sistema
+.DS_Store
+Thumbs.db
+desktop.ini
+
+# Dependências e artefatos locais
+node_modules/
+*.log
+
+# Ferramentas do agente (metadados do workspace, não do site)
+.agents/
+skills-lock.json
+AGENTS.md
+estudo-referencias.md

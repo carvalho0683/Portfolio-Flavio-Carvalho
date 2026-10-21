@@ -1,0 +1,10 @@
+{
+  "name": "portfolio-flavio-carvalho",
+  "version": "1.0.0",
+  "private": true,
+  "type": "commonjs",
+  "description": "Portfólio pessoal de Flávio Carvalho — HTML/CSS/JS estático, sem build.",
+  "scripts": {
+    "start": "node serve.js"
+  }
+}
