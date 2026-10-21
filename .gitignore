@@ -12,3 +12,6 @@ node_modules/
 skills-lock.json
 AGENTS.md
 estudo-referencias.md
+
+.vercel
+.env*
