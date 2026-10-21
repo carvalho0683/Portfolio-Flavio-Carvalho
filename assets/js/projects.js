@@ -78,8 +78,7 @@
     lastFocus = trigger || null;
 
     titleEl.textContent = p.title;
-    countEl.textContent = p.images.length + (p.images.length === 1 ? " lâmina" : " lâminas") +
-      " · clique e arraste para folhear";
+    countEl.textContent = p.images.length + (p.images.length === 1 ? " lâmina" : " lâminas");
     behanceEl.href = p.behance;
 
     var html = "";
@@ -110,6 +109,18 @@
       e.preventDefault();
       open(card.getAttribute("data-project"), card);
     });
+    /* Quem chega perto do card já recebe as duas primeiras lâminas:
+       o popup abre sem esperar rede (regra preload-on-hover). */
+    function preload() {
+      var p = PROJECTS[card.getAttribute("data-project")];
+      if (!p) return;
+      p.images.slice(0, 2).forEach(function (file) {
+        var img = new Image();
+        img.src = BASE + card.getAttribute("data-project") + "/" + file;
+      });
+    }
+    card.addEventListener("mouseenter", preload, { once: true });
+    card.addEventListener("focus", preload, { once: true });
   });
 
   /* Fechar: botão, fundo e Esc */

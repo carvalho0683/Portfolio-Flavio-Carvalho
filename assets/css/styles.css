@@ -323,8 +323,10 @@ p:last-child { margin-bottom: 0; }
 }
 .project__meta { display: block; color: var(--stone); font-size: 0.82rem; margin-top: 3px; }
 
-/* Popup de lâminas */
+/* Popup de lâminas — só existe depois do clique.
+   [hidden] vence o display do author: sem isso o popup fica fixo na tela. */
 .proj-modal { position: fixed; inset: 0; z-index: 60; display: grid; place-items: center; }
+.proj-modal[hidden] { display: none; }
 .proj-modal__backdrop {
   position: absolute;
   inset: 0;
@@ -370,6 +372,21 @@ p:last-child { margin-bottom: 0; }
 .proj-modal__close:hover { border-color: var(--bronze); color: var(--bronze); }
 .proj-modal__gallery { padding-inline: clamp(18px, 2.4vw, 32px); padding-block: clamp(18px, 3vh, 32px); }
 .proj-modal__gallery > * { height: clamp(180px, 46vh, 520px); }
+.proj-modal__hint { color: var(--stone); font-size: 0.82rem; padding: 0 clamp(18px, 2.4vw, 32px) clamp(14px, 2.5vh, 22px); margin: 0; }
+
+/* Abertura responde ao clique: fundo surge, painel sobe. Um momento só. */
+@media (prefers-reduced-motion: no-preference) {
+  .proj-modal:not([hidden]) .proj-modal__backdrop { animation: proj-fade 0.22s ease both; }
+  .proj-modal:not([hidden]) .proj-modal__panel { animation: proj-rise 0.26s cubic-bezier(0.2, 0.7, 0.3, 1) both; }
+}
+@keyframes proj-fade { from { opacity: 0; } }
+@keyframes proj-rise { from { opacity: 0; transform: translateY(10px); } }
+
+@media (max-width: 640px) {
+  .proj-modal__head { flex-wrap: wrap; align-items: center; }
+  .proj-modal__intro { flex: 1 1 100%; }
+  .proj-modal__actions { flex: 1 1 100%; justify-content: space-between; }
+}
 
 /* --------------------------------------------------------------------------
    Sobre — coluna editorial
@@ -653,5 +670,6 @@ p:last-child { margin-bottom: 0; }
   .hero__lead, .hero__links { opacity: 1; animation: none; }
   .strip.is-loop .strip__track { animation: none; }
   .peek { transition: none; }
+  .proj-modal__backdrop, .proj-modal__panel { animation: none; }
   *, *::before, *::after { transition-duration: 0.01ms !important; }
 }
