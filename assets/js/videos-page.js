@@ -37,7 +37,7 @@
   html += '<div class="wrap">';
   html += '<h1 class="case__title">Vídeos</h1>';
   html += '<p class="vintro">Motion, campanhas e conteúdo social produzidos nos últimos anos, reunidos do ' +
-          'Vimeo e do YouTube. Clique em qualquer peça para assistir aqui mesmo.</p>';
+          'Vimeo e do YouTube. Clique em qualquer peça para assistir em destaque.</p>';
   html += "</div>";
 
   sectors.forEach(function (s) {
@@ -57,25 +57,88 @@
 
   root.innerHTML = html;
 
-  /* Facade: troca a miniatura pelo player no lugar */
+  /* Lightbox de vídeo — mesmo desenho do popup de lâminas da home */
+  var modal = document.createElement("div");
+  modal.className = "vmodal";
+  modal.id = "vmodal";
+  modal.setAttribute("role", "dialog");
+  modal.setAttribute("aria-modal", "true");
+  modal.setAttribute("aria-labelledby", "vmodal-title");
+  modal.hidden = true;
+  modal.innerHTML =
+    '<button class="vmodal__backdrop" type="button" data-vclose aria-label="Fechar vídeo"></button>' +
+    '<div class="vmodal__panel">' +
+    '<header class="vmodal__head">' +
+    '<span class="vmodal__title" id="vmodal-title"></span>' +
+    '<button class="vmodal__close" type="button" data-vclose aria-label="Fechar">✕</button>' +
+    "</header>" +
+    '<div class="vmodal__stage"></div>' +
+    "</div>";
+  document.body.appendChild(modal);
+
+  var stage = modal.querySelector(".vmodal__stage");
+  var vtitle = modal.querySelector("#vmodal-title");
+  var closeBtn = modal.querySelector(".vmodal__close");
+  var lastFocus = null;
+
+  function openVideo(it, trigger) {
+    lastFocus = trigger || null;
+    var src = it.provider === "youtube"
+      ? "https://www.youtube-nocookie.com/embed/" + it.id + "?autoplay=1&rel=0"
+      : "https://player.vimeo.com/video/" + it.id + "?autoplay=1";
+    var f = document.createElement("iframe");
+    f.src = src;
+    f.title = it.title;
+    f.allow = "autoplay; fullscreen; picture-in-picture";
+    f.allowFullscreen = true;
+    stage.style.setProperty("--r", it.r || 1.7778);
+    stage.innerHTML = "";
+    stage.appendChild(f);
+    vtitle.textContent = it.title;
+    modal.hidden = false;
+    document.documentElement.style.overflow = "hidden";
+    /* Foco no ✕, nunca no iframe: o player (origem cruzada) engoliria o Esc */
+    closeBtn.focus();
+  }
+
+  function closeVideo() {
+    if (modal.hidden) return;
+    modal.hidden = true;
+    stage.innerHTML = ""; /* remove o iframe — para o áudio na hora */
+    document.documentElement.style.overflow = "";
+    if (lastFocus) lastFocus.focus();
+  }
+
+  /* Clique nos cards: abre o lightbox (sem JS, a âncora segue para o vídeo) */
   root.addEventListener("click", function (e) {
     var a = e.target.closest(".vfacade");
     if (!a) return;
     e.preventDefault();
-    var media = a.closest(".vitem__media");
-    var provider = a.getAttribute("data-provider");
-    var id = a.getAttribute("data-id");
-    var src = provider === "youtube"
-      ? "https://www.youtube-nocookie.com/embed/" + id + "?autoplay=1&rel=0"
-      : "https://player.vimeo.com/video/" + id + "?autoplay=1";
-    var f = document.createElement("iframe");
-    f.src = src;
-    f.title = a.getAttribute("aria-label").replace("Assistir: ", "");
-    f.allow = "autoplay; fullscreen; picture-in-picture";
-    f.allowFullscreen = true;
-    media.innerHTML = "";
-    media.appendChild(f);
-    f.focus();
+    var fig = a.closest(".vitem");
+    openVideo({
+      provider: a.getAttribute("data-provider"),
+      id: a.getAttribute("data-id"),
+      title: fig.querySelector(".vitem__t").textContent,
+      r: fig.style.getPropertyValue("--r")
+    }, a);
+  });
+
+  /* Fechar: botão, fundo e Esc */
+  modal.querySelectorAll("[data-vclose]").forEach(function (el) {
+    el.addEventListener("click", closeVideo);
+  });
+  document.addEventListener("keydown", function (e) {
+    if (e.key === "Escape") closeVideo();
+  });
+
+  /* Foco preso no lightbox enquanto aberto */
+  modal.addEventListener("keydown", function (e) {
+    if (e.key !== "Tab") return;
+    var focusables = modal.querySelectorAll("button, a[href], iframe");
+    if (!focusables.length) return;
+    var first = focusables[0], last = focusables[focusables.length - 1];
+    if (e.shiftKey && document.activeElement === first) { e.preventDefault(); last.focus(); }
+    else if (!e.shiftKey && document.activeElement === last) { e.preventDefault(); first.focus(); }
   });
 
   /* Arrastar as fileiras com o mouse */
