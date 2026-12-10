@@ -13,7 +13,7 @@
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link href="https://fonts.googleapis.com/css2?family=Archivo:wght@400;500;600&family=Fraunces:ital,opsz,wght@0,9..144,400..700;1,9..144,400..700&display=swap" rel="stylesheet" />
-    <link rel="stylesheet" href="assets/css/styles.css?v=20261210" />
+    <link rel="stylesheet" href="assets/css/styles.css?v=20261211" />
     <title>Flávio Carvalho — Conteúdo, identidade e movimento</title>
   </head>
   <body>
@@ -35,32 +35,30 @@
     <!-- ========================= HERO — VÍDEO COMO ASSUNTO ========================= -->
     <main id="topo">
       <section class="hero" aria-label="Apresentação">
-        <div class="hero__grid">
-          <div class="hero__media">
-            <video class="hero__video" loop muted playsinline poster="assets/videos/vimeo-805693168.jpg">
-              <source src="https://player.vimeo.com/external/805693168.hd.mp4" type="video/mp4" />
-            </video>
-          </div>
-          <div class="hero__texto">
-            <span class="hero__kicker">Portfólio · 2026</span>
-            <h1 class="hero__titulo">
-              Conteúdo, identidade<br />e movimento.
-            </h1>
-            <p class="hero__lead">
-              Crio peças para redes sociais, vídeos publicitários, diagramação
-              editorial e identidade visual para marcas que precisam ser
-              lembradas.
-            </p>
-            <div class="hero__acoes">
-              <a href="#trabalho" class="btn btn--primario">Ver trabalho real<span class="btn__seta" aria-hidden="true">→</span></a>
-              <a href="#contato" class="btn btn--secundario">Começar um projeto</a>
-            </div>
+        <div class="hero__video-wrap">
+          <video class="hero__video" loop muted playsinline poster="assets/videos/vimeo-805693168.jpg">
+            <source src="https://player.vimeo.com/external/805693168.hd.mp4" type="video/mp4" />
+          </video>
+          <div class="hero__overlay"></div>
+        </div>
+
+        <div class="hero__texto">
+          <span class="hero__kicker">Portfólio · 2026</span>
+          <h1 class="hero__titulo">Conteúdo, identidade e movimento.</h1>
+          <p class="hero__lead">
+            Crio peças para redes sociais, vídeos publicitários, diagramação
+            editorial e identidade visual para marcas que precisam ser
+            lembradas.
+          </p>
+          <div class="hero__acoes">
+            <a href="#trabalho" class="btn btn--primario">Ver trabalho real<span class="btn__seta" aria-hidden="true">→</span></a>
+            <a href="#contato" class="btn btn--secundario">Começar um projeto</a>
           </div>
         </div>
       </section>
 
       <!-- ========================= TRABALHO — PROJETOS REAIS ========================= -->
-      <section class="trabalho" id="trabalho" aria-label="Trabalhos">
+      <section class="secao" id="trabalho" aria-label="Trabalhos">
         <div class="wrap">
           <div class="secao__cabecalho">
             <h2 class="secao__titulo">Trabalho</h2>
@@ -153,7 +151,7 @@
       </section>
 
       <!-- ========================= SERVIÇOS ========================= -->
-      <section class="servicos" id="servicos" aria-label="Serviços">
+      <section class="secao" id="servicos" aria-label="Serviços">
         <div class="wrap">
           <div class="secao__cabecalho">
             <h2 class="secao__titulo">Serviços</h2>
@@ -198,7 +196,7 @@
       </section>
 
       <!-- ========================= SOBRE ========================= -->
-      <section class="sobre" id="sobre" aria-label="Sobre o profissional">
+      <section class="secao" id="sobre" aria-label="Sobre o profissional">
         <div class="wrap sobre__grid">
           <div class="sobre__texto">
             <h2 class="secao__titulo">Sobre Flávio Carvalho</h2>
@@ -228,7 +226,7 @@
       </section>
 
       <!-- ========================= CONTATO ========================= -->
-      <section class="contato" id="contato" aria-label="Contato">
+      <section class="secao" id="contato" aria-label="Contato">
         <div class="wrap contato__conteudo">
           <h2 class="secao__titulo">Vamos conversar?</h2>
           <p class="contato__texto">Aberto a novos projetos de conteúdo, design e audiovisual.</p>
@@ -245,26 +243,28 @@
       </section>
     </main>
 
-    <!-- ========================= MODAIS INTERNOS (mesmo site, sem redirecionamento) ========================= -->
+    <!-- ========================= MODAIS INTERNAS ========================= -->
     <dialog class="modal-projeto" id="modal-consorti-identidade">
       <div class="modal__conteudo">
         <button class="modal__fechar" aria-label="Fechar">✕</button>
-        <div class="modal__galeria">
-          <img src="assets/projetos/consorti-identidade/00-capa.webp" alt="Consorti Identidade — Capa" loading="lazy" width="1200" height="800" />
-          <img src="assets/projetos/consorti-identidade/01.webp" alt="Consorti Identidade — Lâmina 1" loading="lazy" width="1200" height="800" />
-          <img src="assets/projetos/consorti-identidade/02.webp" alt="Consorti Identidade — Lâmina 2" loading="lazy" width="1200" height="800" />
-          <img src="assets/projetos/consorti-identidade/03.webp" alt="Consorti Identidade — Lâmina 3" loading="lazy" width="1200" height="800" />
-          <img src="assets/projetos/consorti-identidade/04.webp" alt="Consorti Identidade — Lâmina 4" loading="lazy" width="1200" height="800" />
-          <img src="assets/projetos/consorti-identidade/05.webp" alt="Consorti Identidade — Lâmina 5" loading="lazy" width="1200" height="800" />
-          <img src="assets/projetos/consorti-identidade/06.webp" alt="Consorti Identidade — Lâmina 6" loading="lazy" width="1200" height="800" />
-        </div>
-        <div class="modal__info">
-          <h3>Consorti — Identidade Visual</h3>
-          <p><strong>Categoria:</strong> Identidade visual</p>
-          <p><strong>Desafio:</strong> Criar uma identidade visual sólida para a Consorti Precatórios, comunicando confiança e solidez jurídica.</p>
-          <p><strong>Entrega:</strong> Manual de marca, cartão de visita, papelaria, peças para redes sociais e apresentação institucional.</p>
-          <p><strong>Resultado:</strong> 7 lâminas entregas, alinhamento visual em todos os canais e reposicionamento de marca no mercado jurídico.</p>
-          <a href="#contato" class="btn btn--primario">Quer um projeto como este?</a>
+        <div class="modal__corpo">
+          <div class="modal__galeria">
+            <img src="assets/projetos/consorti-identidade/00-capa.webp" alt="Consorti Identidade — Capa" loading="lazy" width="1200" height="800" />
+            <img src="assets/projetos/consorti-identidade/01.webp" alt="Consorti Identidade — Lâmina 1" loading="lazy" width="1200" height="800" />
+            <img src="assets/projetos/consorti-identidade/02.webp" alt="Consorti Identidade — Lâmina 2" loading="lazy" width="1200" height="800" />
+            <img src="assets/projetos/consorti-identidade/03.webp" alt="Consorti Identidade — Lâmina 3" loading="lazy" width="1200" height="800" />
+            <img src="assets/projetos/consorti-identidade/04.webp" alt="Consorti Identidade — Lâmina 4" loading="lazy" width="1200" height="800" />
+            <img src="assets/projetos/consorti-identidade/05.webp" alt="Consorti Identidade — Lâmina 5" loading="lazy" width="1200" height="800" />
+            <img src="assets/projetos/consorti-identidade/06.webp" alt="Consorti Identidade — Lâmina 6" loading="lazy" width="1200" height="800" />
+          </div>
+          <div class="modal__info">
+            <h3>Consorti — Identidade Visual</h3>
+            <p><strong>Categoria:</strong> Identidade visual</p>
+            <p><strong>Desafio:</strong> Criar uma identidade visual sólida para a Consorti Precatórios, comunicando confiança e solidez jurídica.</p>
+            <p><strong>Entrega:</strong> Manual de marca, cartão de visita, papelaria, peças para redes sociais e apresentação institucional.</p>
+            <p><strong>Resultado:</strong> 7 lâminas entregas, alinhamento visual em todos os canais e reposicionamento de marca no mercado jurídico.</p>
+            <a href="#contato" class="btn btn--primario">Quer um projeto como este?</a>
+          </div>
         </div>
       </div>
     </dialog>
@@ -272,21 +272,23 @@
     <dialog class="modal-projeto" id="modal-rede-fitness">
       <div class="modal__conteudo">
         <button class="modal__fechar" aria-label="Fechar">✕</button>
-        <div class="modal__galeria">
-          <img src="assets/projetos/rede-fitness/00-capa.webp" alt="Rede Fitness — Capa" loading="lazy" width="1200" height="800" />
-          <img src="assets/projetos/rede-fitness/01.webp" alt="Rede Fitness — Lâmina 1" loading="lazy" width="1200" height="800" />
-          <img src="assets/projetos/rede-fitness/02.webp" alt="Rede Fitness — Lâmina 2" loading="lazy" width="1200" height="800" />
-          <img src="assets/projetos/rede-fitness/03.webp" alt="Rede Fitness — Lâmina 3" loading="lazy" width="1200" height="800" />
-          <img src="assets/projetos/rede-fitness/04.webp" alt="Rede Fitness — Lâmina 4" loading="lazy" width="1200" height="800" />
-          <img src="assets/projetos/rede-fitness/05.webp" alt="Rede Fitness — Lâmina 5" loading="lazy" width="1200" height="800" />
-        </div>
-        <div class="modal__info">
-          <h3>Rede Fitness — Posicionamento</h3>
-          <p><strong>Categoria:</strong> Posicionamento de marca</p>
-          <p><strong>Desafio:</strong> Posicionar uma rede de academias em mercado competitivo, diferenciando através de comunicação direta e engajadora.</p>
-          <p><strong>Entrega:</strong> 15 lâminas com estratégia de marca, carrosséis para redes sociais, peças promocionais e diretrizes visuais.</p>
-          <p><strong>Resultado:</strong> Aumento do engajamento nas redes sociais e reconhecimento da marca na região.</p>
-          <a href="#contato" class="btn btn--primario">Quer um projeto como este?</a>
+        <div class="modal__corpo">
+          <div class="modal__galeria">
+            <img src="assets/projetos/rede-fitness/00-capa.webp" alt="Rede Fitness — Capa" loading="lazy" width="1200" height="800" />
+            <img src="assets/projetos/rede-fitness/01.webp" alt="Rede Fitness — Lâmina 1" loading="lazy" width="1200" height="800" />
+            <img src="assets/projetos/rede-fitness/02.webp" alt="Rede Fitness — Lâmina 2" loading="lazy" width="1200" height="800" />
+            <img src="assets/projetos/rede-fitness/03.webp" alt="Rede Fitness — Lâmina 3" loading="lazy" width="1200" height="800" />
+            <img src="assets/projetos/rede-fitness/04.webp" alt="Rede Fitness — Lâmina 4" loading="lazy" width="1200" height="800" />
+            <img src="assets/projetos/rede-fitness/05.webp" alt="Rede Fitness — Lâmina 5" loading="lazy" width="1200" height="800" />
+          </div>
+          <div class="modal__info">
+            <h3>Rede Fitness — Posicionamento</h3>
+            <p><strong>Categoria:</strong> Posicionamento de marca</p>
+            <p><strong>Desafio:</strong> Posicionar uma rede de academias em mercado competitivo, diferenciando através de comunicação direta e engajadora.</p>
+            <p><strong>Entrega:</strong> 15 lâminas com estratégia de marca, carrosséis para redes sociais, peças promocionais e diretrizes visuais.</p>
+            <p><strong>Resultado:</strong> Aumento do engajamento nas redes sociais e reconhecimento da marca na região.</p>
+            <a href="#contato" class="btn btn--primario">Quer um projeto como este?</a>
+          </div>
         </div>
       </div>
     </dialog>
@@ -294,18 +296,20 @@
     <dialog class="modal-projeto" id="modal-addlife-motion">
       <div class="modal__conteudo">
         <button class="modal__fechar" aria-label="Fechar">✕</button>
-        <div class="modal__galeria">
-          <img src="assets/projetos/addlife-motion/01.webp" alt="AddLife Motion — Lâmina 1" loading="lazy" width="1200" height="800" />
-          <img src="assets/projetos/addlife-motion/02.webp" alt="AddLife Motion — Lâmina 2" loading="lazy" width="1200" height="800" />
-          <img src="assets/projetos/addlife-motion/03.webp" alt="AddLife Motion — Lâmina 3" loading="lazy" width="1200" height="800" />
-        </div>
-        <div class="modal__info">
-          <h3>AddLife — Motion Design</h3>
-          <p><strong>Categoria:</strong> Vídeo e motion</p>
-          <p><strong>Desafio:</strong> Criar plano de divulgação multi-plataforma para o lançamento do analisador iChroma II da AddLife.</p>
-          <p><strong>Entrega:</strong> 15 lâminas com estratégia de mídia, peças de motion design, vídeos para redes sociais e diretrizes de conteúdo.</p>
-          <p><strong>Resultado:</strong> Campanha de lançamento executada com identidade coesa em todos os canais digitais.</p>
-          <a href="#contato" class="btn btn--primario">Quer um projeto como este?</a>
+        <div class="modal__corpo">
+          <div class="modal__galeria">
+            <img src="assets/projetos/addlife-motion/01.webp" alt="AddLife Motion — Lâmina 1" loading="lazy" width="1200" height="800" />
+            <img src="assets/projetos/addlife-motion/02.webp" alt="AddLife Motion — Lâmina 2" loading="lazy" width="1200" height="800" />
+            <img src="assets/projetos/addlife-motion/03.webp" alt="AddLife Motion — Lâmina 3" loading="lazy" width="1200" height="800" />
+          </div>
+          <div class="modal__info">
+            <h3>AddLife — Motion Design</h3>
+            <p><strong>Categoria:</strong> Vídeo e motion</p>
+            <p><strong>Desafio:</strong> Criar plano de divulgação multi-plataforma para o lançamento do analisador iChroma II da AddLife.</p>
+            <p><strong>Entrega:</strong> 15 lâminas com estratégia de mídia, peças de motion design, vídeos para redes sociais e diretrizes de conteúdo.</p>
+            <p><strong>Resultado:</strong> Campanha de lançamento executada com identidade coesa em todos os canais digitais.</p>
+            <a href="#contato" class="btn btn--primario">Quer um projeto como este?</a>
+          </div>
         </div>
       </div>
     </dialog>
@@ -313,18 +317,20 @@
     <dialog class="modal-projeto" id="modal-real-estate-video">
       <div class="modal__conteudo">
         <button class="modal__fechar" aria-label="Fechar">✕</button>
-        <div class="modal__galeria">
-          <img src="assets/projetos/real-estate-video/00-capa.webp" alt="Real Estate — Capa" loading="lazy" width="1200" height="800" />
-          <img src="assets/projetos/real-estate-video/01.webp" alt="Real Estate — Lâmina 1" loading="lazy" width="1200" height="800" />
-          <img src="assets/projetos/real-estate-video/02.webp" alt="Real Estate — Lâmina 2" loading="lazy" width="1200" height="800" />
-        </div>
-        <div class="modal__info">
-          <h3>Real Estate — Vídeo e Motion</h3>
-          <p><strong>Categoria:</strong> Conteúdo imobiliário</p>
-          <p><strong>Desafio:</strong> Produzir vídeos de marketing imobiliário e motion graphics para divulgação de empreendimentos.</p>
-          <p><strong>Entrega:</strong> 6 lâminas com edição de vídeo, motion graphics e peças para redes sociais do setor imobiliário.</p>
-          <p><strong>Resultado:</strong> Material pronto para captação de leads e divulgação de imóveis em plataformas digitais.</p>
-          <a href="#contato" class="btn btn--primario">Quer um projeto como este?</a>
+        <div class="modal__corpo">
+          <div class="modal__galeria">
+            <img src="assets/projetos/real-estate-video/00-capa.webp" alt="Real Estate — Capa" loading="lazy" width="1200" height="800" />
+            <img src="assets/projetos/real-estate-video/01.webp" alt="Real Estate — Lâmina 1" loading="lazy" width="1200" height="800" />
+            <img src="assets/projetos/real-estate-video/02.webp" alt="Real Estate — Lâmina 2" loading="lazy" width="1200" height="800" />
+          </div>
+          <div class="modal__info">
+            <h3>Real Estate — Vídeo e Motion</h3>
+            <p><strong>Categoria:</strong> Conteúdo imobiliário</p>
+            <p><strong>Desafio:</strong> Produzir vídeos de marketing imobiliário e motion graphics para divulgação de empreendimentos.</p>
+            <p><strong>Entrega:</strong> 6 lâminas com edição de vídeo, motion graphics e peças para redes sociais do setor imobiliário.</p>
+            <p><strong>Resultado:</strong> Material pronto para captação de leads e divulgação de imóveis em plataformas digitais.</p>
+            <a href="#contato" class="btn btn--primario">Quer um projeto como este?</a>
+          </div>
         </div>
       </div>
     </dialog>
@@ -332,18 +338,20 @@
     <dialog class="modal-projeto" id="modal-carrossel-clinica">
       <div class="modal__conteudo">
         <button class="modal__fechar" aria-label="Fechar">✕</button>
-        <div class="modal__galeria">
-          <img src="assets/projetos/carrossel-clinica/01.webp" alt="Carrossel Clínica — Lâmina 1" loading="lazy" width="1200" height="800" />
-          <img src="assets/projetos/carrossel-clinica/02.webp" alt="Carrossel Clínica — Lâmina 2" loading="lazy" width="1200" height="800" />
-          <img src="assets/projetos/carrossel-clinica/03.webp" alt="Carrossel Clínica — Lâmina 3" loading="lazy" width="1200" height="800" />
-        </div>
-        <div class="modal__info">
-          <h3>Clínica Dr. Alexandre Melo — Carrossel</h3>
-          <p><strong>Categoria:</strong> Redes sociais</p>
-          <p><strong>Desafio:</strong> Criar carrosséis e peças para Instagram de clínica médica, comunicando profissionalismo e cuidado.</p>
-          <p><strong>Entrega:</strong> 3 lâminas com design de carrossel, peças para feed e stories alinhados à identidade da clínica.</p>
-          <p><strong>Resultado:</strong> Feed com identidade visual coesa e peças prontas para publicação.</p>
-          <a href="#contato" class="btn btn--primario">Quer um projeto como este?</a>
+        <div class="modal__corpo">
+          <div class="modal__galeria">
+            <img src="assets/projetos/carrossel-clinica/01.webp" alt="Carrossel Clínica — Lâmina 1" loading="lazy" width="1200" height="800" />
+            <img src="assets/projetos/carrossel-clinica/02.webp" alt="Carrossel Clínica — Lâmina 2" loading="lazy" width="1200" height="800" />
+            <img src="assets/projetos/carrossel-clinica/03.webp" alt="Carrossel Clínica — Lâmina 3" loading="lazy" width="1200" height="800" />
+          </div>
+          <div class="modal__info">
+            <h3>Clínica Dr. Alexandre Melo — Carrossel</h3>
+            <p><strong>Categoria:</strong> Redes sociais</p>
+            <p><strong>Desafio:</strong> Criar carrosséis e peças para Instagram de clínica médica, comunicando profissionalismo e cuidado.</p>
+            <p><strong>Entrega:</strong> 3 lâminas com design de carrossel, peças para feed e stories alinhados à identidade da clínica.</p>
+            <p><strong>Resultado:</strong> Feed com identidade visual coesa e peças prontas para publicação.</p>
+            <a href="#contato" class="btn btn--primario">Quer um projeto como este?</a>
+          </div>
         </div>
       </div>
     </dialog>
@@ -351,26 +359,28 @@
     <dialog class="modal-projeto" id="modal-portfolio-flavio">
       <div class="modal__conteudo">
         <button class="modal__fechar" aria-label="Fechar">✕</button>
-        <div class="modal__galeria">
-          <img src="assets/projetos/portfolio-flavio/00-capa.webp" alt="Portfólio Flávio — Capa" loading="lazy" width="1200" height="800" />
-          <img src="assets/projetos/portfolio-flavio/01.jpg" alt="Portfólio Flávio — Lâmina 1" loading="lazy" width="1200" height="800" />
-          <img src="assets/projetos/portfolio-flavio/02.jpg" alt="Portfólio Flávio — Lâmina 2" loading="lazy" width="1200" height="800" />
-          <img src="assets/projetos/portfolio-flavio/03.jpg" alt="Portfólio Flávio — Lâmina 3" loading="lazy" width="1200" height="800" />
-          <img src="assets/projetos/portfolio-flavio/04.jpg" alt="Portfólio Flávio — Lâmina 4" loading="lazy" width="1200" height="800" />
-          <img src="assets/projetos/portfolio-flavio/05.jpg" alt="Portfólio Flávio — Lâmina 5" loading="lazy" width="1200" height="800" />
-          <img src="assets/projetos/portfolio-flavio/06.jpg" alt="Portfólio Flávio — Lâmina 6" loading="lazy" width="1200" height="800" />
-        </div>
-        <div class="modal__info">
-          <h3>Portfólio Flávio Carvalho</h3>
-          <p><strong>Categoria:</strong> Portfólio e apresentações</p>
-          <p><strong>Desafio:</strong> Desenvolver portfólio e decks em lâminas para apresentação profissional própria.</p>
-          <p><strong>Entrega:</strong> 7 lâminas com design editorial, estrutura de case e apresentação de trajetória profissional.</p>
-          <p><strong>Resultado:</strong> Portfólio próprio pronto para apresentação a clientes e parceiros.</p>
-          <a href="#contato" class="btn btn--primario">Quer um projeto como este?</a>
+        <div class="modal__corpo">
+          <div class="modal__galeria">
+            <img src="assets/projetos/portfolio-flavio/00-capa.webp" alt="Portfólio Flávio — Capa" loading="lazy" width="1200" height="800" />
+            <img src="assets/projetos/portfolio-flavio/01.jpg" alt="Portfólio Flávio — Lâmina 1" loading="lazy" width="1200" height="800" />
+            <img src="assets/projetos/portfolio-flavio/02.jpg" alt="Portfólio Flávio — Lâmina 2" loading="lazy" width="1200" height="800" />
+            <img src="assets/projetos/portfolio-flavio/03.jpg" alt="Portfólio Flávio — Lâmina 3" loading="lazy" width="1200" height="800" />
+            <img src="assets/projetos/portfolio-flavio/04.jpg" alt="Portfólio Flávio — Lâmina 4" loading="lazy" width="1200" height="800" />
+            <img src="assets/projetos/portfolio-flavio/05.jpg" alt="Portfólio Flávio — Lâmina 5" loading="lazy" width="1200" height="800" />
+            <img src="assets/projetos/portfolio-flavio/06.jpg" alt="Portfólio Flávio — Lâmina 6" loading="lazy" width="1200" height="800" />
+          </div>
+          <div class="modal__info">
+            <h3>Portfólio Flávio Carvalho</h3>
+            <p><strong>Categoria:</strong> Portfólio e apresentações</p>
+            <p><strong>Desafio:</strong> Desenvolver portfólio e decks em lâminas para apresentação profissional própria.</p>
+            <p><strong>Entrega:</strong> 7 lâminas com design editorial, estrutura de case e apresentação de trajetória profissional.</p>
+            <p><strong>Resultado:</strong> Portfólio próprio pronto para apresentação a clientes e parceiros.</p>
+            <a href="#contato" class="btn btn--primario">Quer um projeto como este?</a>
+          </div>
         </div>
       </div>
     </dialog>
 
-    <script src="assets/js/main.js?v=20261210"></script>
+    <script src="assets/js/main.js?v=20261211"></script>
   </body>
 </html>
