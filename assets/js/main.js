@@ -3,9 +3,84 @@
    Interações: menu mobile, modais de projeto (dialog nativo), ano do rodapé
    ========================================================================== */
 (function () {
+  /* Marca que o JS está ativo (a revelação no scroll só esconde com JS) */
+  document.documentElement.classList.add("js");
+
   /* --- Ano do rodapé --- */
   var ano = document.getElementById("ano");
   if (ano) ano.textContent = new Date().getFullYear();
+
+  /* --- Animação de entrada no scroll (IntersectionObserver) --- */
+  var reduzirMovimento = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+
+  if (!reduzirMovimento && "IntersectionObserver" in window) {
+    var alvos = [];
+
+    /* Cabeçalhos de seção */
+    document.querySelectorAll(".secao__cabecalho").forEach(function (el) {
+      el.classList.add("revelar");
+      alvos.push(el);
+    });
+
+    /* Cards de projeto — escalonamento em grade */
+    document.querySelectorAll(".projeto").forEach(function (el, i) {
+      el.classList.add("revelar");
+      el.style.setProperty("--atraso", (i % 3) * 0.12 + "s");
+      alvos.push(el);
+    });
+
+    /* Cards de serviço */
+    document.querySelectorAll(".servico").forEach(function (el, i) {
+      el.classList.add("revelar");
+      el.style.setProperty("--atraso", i * 0.12 + "s");
+      alvos.push(el);
+    });
+
+    /* Bloco sobre e contato */
+    document.querySelectorAll(".sobre__texto, .sobre__imagem, .contato__conteudo").forEach(function (el) {
+      el.classList.add("revelar");
+      alvos.push(el);
+    });
+
+    var observer = new IntersectionObserver(
+      function (entradas) {
+        entradas.forEach(function (entrada) {
+          if (entrada.isIntersecting) {
+            entrada.target.classList.add("is-visivel");
+            observer.unobserve(entrada.target);
+          }
+        });
+      },
+      { threshold: 0.15, rootMargin: "0px 0px -60px 0px" }
+    );
+
+    alvos.forEach(function (el) {
+      observer.observe(el);
+    });
+  }
+
+  /* --- Parallax suave no vídeo do hero --- */
+  var heroVideo = document.querySelector(".hero__video-wrap");
+  if (heroVideo && !reduzirMovimento) {
+    var tick = false;
+    var atualizarParallax = function () {
+      var y = window.scrollY;
+      if (y < window.innerHeight) {
+        heroVideo.style.transform = "translate3d(0, " + y * 0.22 + "px, 0)";
+      }
+      tick = false;
+    };
+    window.addEventListener(
+      "scroll",
+      function () {
+        if (!tick) {
+          window.requestAnimationFrame(atualizarParallax);
+          tick = true;
+        }
+      },
+      { passive: true }
+    );
+  }
 
   /* --- Menu mobile --- */
   var menuBtn = document.querySelector(".menu-btn");

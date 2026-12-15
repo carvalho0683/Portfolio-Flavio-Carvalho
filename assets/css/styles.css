@@ -731,6 +731,55 @@ dialog.modal-projeto::backdrop {
   justify-content: space-between;
 }
 
+/* ========================= ANIMAÇÕES (vanilla, sem dependências) ========================= */
+
+/* Entrada do hero ao carregar */
+.hero__kicker,
+.hero__titulo,
+.hero__lead,
+.hero__acoes {
+  opacity: 0;
+  transform: translateY(24px);
+  animation: heroEntra 0.9s cubic-bezier(0.2, 0.7, 0.3, 1) forwards;
+}
+.hero__titulo {
+  animation-delay: 0.12s;
+}
+.hero__lead {
+  animation-delay: 0.24s;
+}
+.hero__acoes {
+  animation-delay: 0.36s;
+}
+
+@keyframes heroEntra {
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* Revelação no scroll — só esconde quando o JS está ativo */
+.js .revelar {
+  opacity: 0;
+  transform: translateY(28px);
+  transition:
+    opacity 0.8s ease,
+    transform 0.8s cubic-bezier(0.2, 0.7, 0.3, 1);
+  transition-delay: var(--atraso, 0s);
+  will-change: opacity, transform;
+}
+
+.js .revelar.is-visivel {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+/* Parallax suave do vídeo do hero */
+.hero__video-wrap {
+  will-change: transform;
+}
+
 /* ========================= MOVIMENTO REDUZIDO ========================= */
 @media (prefers-reduced-motion: reduce) {
   html {
@@ -740,6 +789,19 @@ dialog.modal-projeto::backdrop {
   *::before,
   *::after {
     transition-duration: 0.01ms !important;
+    animation-duration: 0.01ms !important;
+    animation-delay: 0s !important;
+  }
+  .hero__kicker,
+  .hero__titulo,
+  .hero__lead,
+  .hero__acoes {
+    opacity: 1;
+    transform: none;
+  }
+  .js .revelar {
+    opacity: 1;
+    transform: none;
   }
   .projeto:hover {
     transform: none;
