@@ -63,14 +63,14 @@
     });
   }
 
-  /* --- Parallax suave no vídeo do hero --- */
-  var heroVideo = document.querySelector(".hero__video-wrap");
-  if (heroVideo && !reduzirMovimento) {
+  /* --- Parallax suave no hero (overlay/texto, não no iframe de fundo) --- */
+  var heroOverlay = document.querySelector(".hero__overlay");
+  if (heroOverlay && !reduzirMovimento) {
     var tick = false;
     var atualizarParallax = function () {
       var y = window.scrollY;
       if (y < window.innerHeight) {
-        heroVideo.style.transform = "translate3d(0, " + y * 0.22 + "px, 0)";
+        heroOverlay.style.transform = "translate3d(0, " + y * 0.15 + "px, 0)";
       }
       tick = false;
     };
@@ -246,6 +246,29 @@
         block: "center",
         inline: "center",
       });
+    });
+  });
+
+  /* --- Galeria de vídeos: clique na capa abre o player --- */
+  document.querySelectorAll(".video-card").forEach(function (card) {
+    card.addEventListener("click", function () {
+      var player = card.closest(".modal__info").querySelector(".videos-player");
+      var frame = player.querySelector(".videos-player__frame");
+      if (!player || !frame) return;
+      frame.innerHTML =
+        '<iframe src="' +
+        card.getAttribute("data-video") +
+        '" title="Vídeo" allow="autoplay; fullscreen; picture-in-picture" allowfullscreen></iframe>';
+      player.hidden = false;
+      player.scrollIntoView({ behavior: "smooth", block: "center" });
+    });
+  });
+
+  document.querySelectorAll(".videos-player__fechar").forEach(function (btn) {
+    btn.addEventListener("click", function () {
+      var player = btn.closest(".videos-player");
+      player.querySelector(".videos-player__frame").innerHTML = "";
+      player.hidden = true;
     });
   });
 
