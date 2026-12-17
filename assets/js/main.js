@@ -233,6 +233,17 @@
     }
   }
 
+  /* --- Slide Serviços: loop infinito (clona itens no final) --- */
+  var track = document.querySelector(".servicos__track");
+  if (track) {
+    var cards = track.querySelectorAll(".servico__card");
+    cards.forEach(function (card) {
+      var clone = card.cloneNode(true);
+      clone.removeAttribute("id");
+      track.appendChild(clone);
+    });
+  }
+
   /* --- Modais: botão de tela cheia --- */
   document.querySelectorAll("dialog.modal-projeto").forEach(function (modal) {
     var btnTelaCheia = modal.querySelector(".modal__tela-cheia");
@@ -265,6 +276,22 @@
     modal.addEventListener("cancel", function () {
       modal.removeAttribute("tela-cheia");
       document.body.style.overflow = "";
+    });
+  });
+
+  /* --- Modal: clique na imagem da galeria abre tela cheia com scroll --- */
+  document.querySelectorAll(".modal__galeria img").forEach(function (img) {
+    img.addEventListener("click", function () {
+      var modal = img.closest("dialog.modal-projeto");
+      if (!modal) return;
+      modal.setAttribute("tela-cheia", "");
+      document.body.style.overflow = "hidden";
+      // Rola para a imagem clicada
+      img.scrollIntoView({
+        behavior: "smooth",
+        block: "center",
+        inline: "center",
+      });
     });
   });
 

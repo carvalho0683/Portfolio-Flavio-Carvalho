@@ -25,7 +25,7 @@
       href="https://fonts.googleapis.com/css2?family=Archivo:wght@400;500;600&family=Fraunces:ital,opsz,wght@0,9..144,400..700;1,9..144,400..700&display=swap"
       rel="stylesheet"
     />
-    <link rel="stylesheet" href="assets/css/styles.css?v=20261217a" />
+    <link rel="stylesheet" href="assets/css/styles.css?v=20261217b" />
     <title>Flávio Carvalho — Conteúdo, identidade e movimento</title>
   </head>
   <body>
@@ -54,14 +54,15 @@
             loop
             muted
             playsinline
-            poster="assets/videos/vimeo-805693168.jpg"
+            poster="assets/projetos/portfolio-flavio/00-capa.webp"
           >
             <source
-              src="https://player.vimeo.com/external/805693168.hd.mp4"
+              src="https://www.youtube.com/@flaviocarvalho66"
               type="video/mp4"
             />
           </video>
           <div class="hero__overlay"></div>
+          <div class="hero__grade"></div>
         </div>
 
         <div class="hero__texto">
@@ -506,6 +507,48 @@
                 <div class="servico__info">
                   <h3 class="servico__titulo">Caso Olegário · 05</h3>
                   <span class="servico__categoria">Design · Impresso</span>
+                </div>
+              </a>
+
+              <a
+                href="#modal-vimeo"
+                class="servico__card"
+                aria-label="Vimeo — Vídeos Flávio Carvalho"
+              >
+                <div class="servico__capa">
+                  <img
+                    src="assets/projetos/portfolio-flavio/00-capa.webp"
+                    alt="Vimeo — Vídeos Flávio Carvalho"
+                    loading="lazy"
+                    width="600"
+                    height="400"
+                  />
+                  <span class="servico__sobre">Ver projeto →</span>
+                </div>
+                <div class="servico__info">
+                  <h3 class="servico__titulo">Vimeo · Vídeos</h3>
+                  <span class="servico__categoria">Audiovisual · Motion</span>
+                </div>
+              </a>
+
+              <a
+                href="#modal-youtube"
+                class="servico__card"
+                aria-label="YouTube — Canal Flávio Carvalho"
+              >
+                <div class="servico__capa">
+                  <img
+                    src="assets/projetos/portfolio-flavio/00-capa.webp"
+                    alt="YouTube — Canal Flávio Carvalho"
+                    loading="lazy"
+                    width="600"
+                    height="400"
+                  />
+                  <span class="servico__sobre">Ver projeto →</span>
+                </div>
+                <div class="servico__info">
+                  <h3 class="servico__titulo">YouTube · Canal</h3>
+                  <span class="servico__categoria">Vídeo · Conteúdo</span>
                 </div>
               </a>
             </div>
@@ -1461,6 +1504,79 @@
             <p>
               <strong>Resultado:</strong> Peças entregues com identidade visual
               alinhada à marca.
+            </p>
+            <a href="#contato" class="btn btn--primario"
+              >Quer um projeto como este?</a
+            >
+          </div>
+        </div>
+      </div>
+    </dialog>
+
+    <!-- ========================= MODAIS VIMEO E YOUTUBE ========================= -->
+    <dialog class="modal-projeto" id="modal-vimeo">
+      <div class="modal__conteudo">
+        <button class="modal__fechar" aria-label="Fechar">✕</button>
+        <button class="modal__tela-cheia" aria-label="Tela cheia">⛶</button>
+        <div class="modal__corpo">
+          <div class="modal__info">
+            <h3>Vimeo — Vídeos Flávio Carvalho</h3>
+            <p><strong>Categoria:</strong> Audiovisual · Motion</p>
+            <p>
+              <strong>Descrição:</strong> Canal com seleção de vídeos
+              publicitários, conteúdo institucional e motion design produzidos
+              para clientes e projetos próprios.
+            </p>
+            <div class="modal__video">
+              <iframe
+                src="https://player.vimeo.com/user169325354"
+                width="100%"
+                height="560"
+                frameborder="0"
+                allow="autoplay; fullscreen; picture-in-picture"
+                allowfullscreen
+                loading="lazy"
+              ></iframe>
+            </div>
+            <p>
+              <strong>Resultado:</strong> Mais de 100 vídeos publicados com foco
+              em storytelling visual e identidade de marca.
+            </p>
+            <a href="#contato" class="btn btn--primario"
+              >Quer um projeto como este?</a
+            >
+          </div>
+        </div>
+      </div>
+    </dialog>
+
+    <dialog class="modal-projeto" id="modal-youtube">
+      <div class="modal__conteudo">
+        <button class="modal__fechar" aria-label="Fechar">✕</button>
+        <button class="modal__tela-cheia" aria-label="Tela cheia">⛶</button>
+        <div class="modal__corpo">
+          <div class="modal__info">
+            <h3>YouTube — Canal Flávio Carvalho</h3>
+            <p><strong>Categoria:</strong> Vídeo · Conteúdo</p>
+            <p>
+              <strong>Descrição:</strong> Canal com tutoriais, making-of, cases
+              de projeto e conteúdos sobre design, identidade visual e
+              audiovisual.
+            </p>
+            <div class="modal__video">
+              <iframe
+                src="https://www.youtube.com/@flaviocarvalho66"
+                width="100%"
+                height="560"
+                frameborder="0"
+                allow="autoplay; fullscreen; picture-in-picture"
+                allowfullscreen
+                loading="lazy"
+              ></iframe>
+            </div>
+            <p>
+              <strong>Resultado:</strong> Conteúdo regular sobre processos
+              criativos e entregas de projetos.
             </p>
             <a href="#contato" class="btn btn--primario"
               >Quer um projeto como este?</a

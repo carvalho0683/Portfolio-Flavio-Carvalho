@@ -185,32 +185,14 @@ p:last-child {
   }
 }
 
-/* ========================= HERO — VÍDEO COMO ASSUNTO ========================= */
+/* ========================= HERO — CAPA APRESENTAÇÃO (estilo ANCHO) ========================= */
 .hero {
   position: relative;
   min-height: 100dvh;
   display: grid;
   place-items: center;
   overflow: hidden;
-}
-
-/* Grade editorial sutil sobre o vídeo (estilo unicorn.studio / Davies) */
-.hero::before {
-  content: "";
-  position: absolute;
-  inset: 0;
-  z-index: 3;
-  background-image:
-    linear-gradient(rgba(239, 234, 226, 0.04) 1px, transparent 1px),
-    linear-gradient(90deg, rgba(239, 234, 226, 0.04) 1px, transparent 1px);
-  background-size: 64px 64px;
-  pointer-events: none;
-  mask-image: radial-gradient(circle at 60% 40%, black 35%, transparent 70%);
-  -webkit-mask-image: radial-gradient(
-    circle at 60% 40%,
-    black 35%,
-    transparent 70%
-  );
+  background: #0a0a0a;
 }
 
 .hero__video-wrap {
@@ -231,20 +213,23 @@ p:last-child {
 .hero__overlay {
   position: absolute;
   inset: 0;
-  z-index: 4;
+  z-index: 3;
   background:
-    radial-gradient(
-      circle at 50% 30%,
-      rgba(13, 12, 11, 0.3) 0%,
-      rgba(13, 12, 11, 0.65) 55%,
-      rgba(13, 12, 11, 0.92) 100%
-    ),
-    linear-gradient(
-      to bottom,
-      rgba(13, 12, 11, 0.25) 0%,
-      rgba(13, 12, 11, 0.75) 60%,
-      rgba(13, 12, 11, 0.98) 100%
-    );
+    radial-gradient(circle at 50% 40%, rgba(13, 12, 11, 0.30) 0%, rgba(13, 12, 11, 0.70) 55%, rgba(13, 12, 11, 0.95) 100%),
+    linear-gradient(to bottom, rgba(13, 12, 11, 0.25) 0%, rgba(13, 12, 11, 0.80) 60%, rgba(13, 12, 11, 0.98) 100%);
+}
+
+.hero__grade {
+  position: absolute;
+  inset: 0;
+  z-index: 4;
+  background-image:
+    linear-gradient(rgba(201, 160, 99, 0.06) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(201, 160, 99, 0.06) 1px, transparent 1px);
+  background-size: 80px 80px;
+  pointer-events: none;
+  mask-image: radial-gradient(circle at 50% 35%, black 30%, transparent 75%);
+  -webkit-mask-image: radial-gradient(circle at 50% 35%, black 30%, transparent 75%);
 }
 
 .hero__texto {
@@ -254,8 +239,10 @@ p:last-child {
   padding-inline: var(--pad);
   display: flex;
   flex-direction: column;
+  align-items: center;
+  text-align: center;
   gap: clamp(24px, 5vw, 48px);
-  max-width: 800px;
+  max-width: 900px;
   margin-inline: auto;
   padding-bottom: clamp(60px, 10vh, 120px);
 }
@@ -269,31 +256,34 @@ p:last-child {
   text-transform: uppercase;
   color: var(--bronze);
   border-left: 2px solid var(--bronze);
-  padding-left: 10px;
+  padding-left: 12px;
 }
 
 .hero__titulo {
   font-family: var(--serif);
-  font-size: clamp(2.8rem, 11vw, 6rem);
-  font-weight: 600;
+  font-size: clamp(2.8rem, 12vw, 5.5rem);
+  font-weight: 500;
   line-height: 0.9;
   color: var(--bone);
   letter-spacing: -0.03em;
   font-variation-settings: "opsz" 144;
+  text-wrap: balance;
 }
 
 .hero__lead {
-  font-size: clamp(1.05rem, 1.3vw, 1.4rem);
+  font-size: clamp(1.05rem, 1.3vw, 1.35rem);
   line-height: 1.7;
   color: var(--bone);
   opacity: 0.85;
-  max-width: 56ch;
+  max-width: 60ch;
+  text-wrap: balance;
 }
 
 .hero__acoes {
   display: flex;
   flex-wrap: wrap;
   gap: clamp(16px, 3vw, 32px);
+  justify-content: center;
   margin-top: clamp(8px, 2vh, 16px);
 }
 
@@ -477,6 +467,20 @@ p:last-child {
   scroll-snap-type: x mandatory;
   scrollbar-width: none;
   margin-bottom: clamp(24px, 4vh, 48px);
+  mask-image: linear-gradient(
+    90deg,
+    transparent 0%,
+    black 10%,
+    black 90%,
+    transparent 100%
+  );
+  -webkit-mask-image: linear-gradient(
+    90deg,
+    transparent 0%,
+    black 10%,
+    black 90%,
+    transparent 100%
+  );
 }
 
 .servicos__slide::-webkit-scrollbar {
@@ -488,6 +492,20 @@ p:last-child {
   gap: clamp(20px, 3vw, 32px);
   padding-bottom: 20px;
   scroll-behavior: smooth;
+  animation: scrollLoop 30s linear infinite;
+}
+
+.servicos__track:hover {
+  animation-play-state: paused;
+}
+
+@keyframes scrollLoop {
+  0% {
+    transform: translateX(0);
+  }
+  100% {
+    transform: translateX(-50%);
+  }
 }
 
 .servicos__track .servico__card {
@@ -659,15 +677,16 @@ p:last-child {
 .modal-projeto[tela-cheia] .modal__galeria {
   height: auto;
   max-height: none;
-  grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
-  gap: 16px;
+  grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+  gap: 20px;
   padding: clamp(24px, 4vw, 48px);
 }
 
 .modal-projeto[tela-cheia] .modal__galeria img {
   height: auto;
-  max-height: 60vh;
+  max-height: 70vh;
   border-radius: 16px;
+  cursor: zoom-in;
 }
 
 .modal-projeto[tela-cheia] .modal__info {
@@ -1034,6 +1053,22 @@ dialog.modal-projeto::backdrop {
 .modal__info .btn {
   width: fit-content;
   align-self: flex-start;
+}
+
+.modal__video {
+  width: 100%;
+  height: auto;
+  aspect-ratio: 16 / 9;
+  background: var(--ink);
+  border-radius: 14px;
+  overflow: hidden;
+  margin: 16px 0;
+}
+
+.modal__video iframe {
+  width: 100%;
+  height: 100%;
+  display: block;
 }
 
 @keyframes modalRise {
