@@ -185,7 +185,7 @@ p:last-child {
   }
 }
 
-/* ========================= HERO — CAPA APRESENTAÇÃO (estilo ANCHO) ========================= */
+/* ========================= HERO — APRESENTAÇÃO SUAVE ========================= */
 .hero {
   position: relative;
   min-height: 100dvh;
@@ -680,6 +680,8 @@ p:last-child {
   grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
   gap: 20px;
   padding: clamp(24px, 4vw, 48px);
+  overflow-y: auto;
+  max-height: 85vh;
 }
 
 .modal-projeto[tela-cheia] .modal__galeria img {
@@ -691,6 +693,8 @@ p:last-child {
 
 .modal-projeto[tela-cheia] .modal__info {
   padding: clamp(32px, 5vh, 64px);
+  overflow-y: auto;
+  max-height: 85vh;
 }
 
 .modal-projeto[tela-cheia] .modal__fechar {
