@@ -165,83 +165,37 @@
     });
   });
 
-  /* --- Seção Compose, Craft, Explore and Ship: vídeo + capítulos --- */
-  var secaoCCE = document.querySelector(".compose-craft-explore-and");
-  if (secaoCCE) {
-    var video = secaoCCE.querySelector(".launch-video");
-    var botoes = secaoCCE.querySelectorAll(".chapters button");
-    var chapters = [
-      { start: 16.86, end: 24.25 },
-      { start: 24.25, end: 32.1 },
-      { start: 32.1, end: 44.06 },
-      { start: 44.06, end: 50 },
-    ];
-    var activeIndex = 0;
-
-    function setActive(i) {
-      botoes.forEach(function (btn, idx) {
-        btn.classList.toggle("active", idx === i);
-        btn.setAttribute("aria-pressed", String(idx === i));
-      });
-      activeIndex = i;
-    }
-
-    function update() {
-      if (!video) return;
-      var t = video.currentTime;
-      if (t >= 50) {
-        video.currentTime = 16.86;
-        setActive(0);
-        return;
-      }
-      for (var i = 0; i < chapters.length; i++) {
-        if (t < chapters[i].end) {
-          setActive(i);
-          break;
-        }
-      }
-    }
-
-    function seek(i) {
-      if (!video) return;
-      video.currentTime = chapters[i].start;
-      setActive(i);
-    }
-
-    botoes.forEach(function (btn, i) {
-      btn.addEventListener("click", function () {
-        seek(i);
-      });
-    });
-
-    if (video) {
-      var observer = new IntersectionObserver(
-        function (entries) {
-          entries.forEach(function (entry) {
-            if (entry.isIntersecting) {
-              video.play().catch(function () {});
-            } else {
-              video.pause();
-            }
-          });
-        },
-        { rootMargin: "100% 0px" },
-      );
-      observer.observe(video);
-      video.addEventListener("timeupdate", update);
-      setActive(0);
-    }
-  }
-
-  /* --- Slide Serviços: loop infinito (clona itens no final) --- */
+  /* --- Carrossel Serviços: navegação manual com setas --- */
+  var slide = document.querySelector(".servicos__slide");
   var track = document.querySelector(".servicos__track");
-  if (track) {
-    var cards = track.querySelectorAll(".servico__card");
-    cards.forEach(function (card) {
-      var clone = card.cloneNode(true);
-      clone.removeAttribute("id");
-      track.appendChild(clone);
+  var setaEsq = document.querySelector(".carrossel__seta--esq");
+  var setaDir = document.querySelector(".carrossel__seta--dir");
+
+  if (slide && track && setaEsq && setaDir) {
+    function passo() {
+      var card = track.querySelector(".servico__card");
+      if (!card) return slide.clientWidth;
+      var style = window.getComputedStyle(track);
+      var gap = parseFloat(style.gap) || 0;
+      return card.getBoundingClientRect().width + gap;
+    }
+
+    function atualizarSetas() {
+      setaEsq.disabled = slide.scrollLeft <= 2;
+      setaDir.disabled =
+        slide.scrollLeft + slide.clientWidth >= slide.scrollWidth - 2;
+    }
+
+    setaEsq.addEventListener("click", function () {
+      slide.scrollBy({ left: -passo(), behavior: "smooth" });
     });
+    setaDir.addEventListener("click", function () {
+      slide.scrollBy({ left: passo(), behavior: "smooth" });
+    });
+
+    slide.addEventListener("scroll", atualizarSetas, { passive: true });
+    window.addEventListener("resize", atualizarSetas);
+    atualizarSetas();
   }
 
   /* --- Modais: botão de tela cheia --- */
