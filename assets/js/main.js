@@ -232,4 +232,49 @@
       setActive(0);
     }
   }
+
+  /* --- Modais: botão de tela cheia --- */
+  document.querySelectorAll("dialog.modal-projeto").forEach(function (modal) {
+    var btnTelaCheia = modal.querySelector(".modal__tela-cheia");
+    var conteudo = modal.querySelector(".modal__conteudo");
+    var fechar = modal.querySelector(".modal__fechar");
+
+    if (btnTelaCheia) {
+      btnTelaCheia.addEventListener("click", function (e) {
+        e.stopPropagation();
+        var estaEmTelaCheia = modal.hasAttribute("tela-cheia");
+        if (estaEmTelaCheia) {
+          modal.removeAttribute("tela-cheia");
+          document.body.style.overflow = "hidden";
+        } else {
+          modal.setAttribute("tela-cheia", "");
+          document.body.style.overflow = "hidden";
+        }
+      });
+    }
+
+    if (fechar) {
+      fechar.addEventListener("click", function () {
+        if (modal.hasAttribute("tela-cheia")) {
+          modal.removeAttribute("tela-cheia");
+        }
+        document.body.style.overflow = "";
+      });
+    }
+
+    modal.addEventListener("cancel", function () {
+      modal.removeAttribute("tela-cheia");
+      document.body.style.overflow = "";
+    });
+  });
+
+  /* Tecla Esc sai da tela cheia e fecha modal */
+  document.addEventListener("keydown", function (e) {
+    if (e.key === "Escape") {
+      var modalAberto = document.querySelector("dialog.modal-projeto[open]");
+      if (modalAberto && modalAberto.hasAttribute("tela-cheia")) {
+        modalAberto.removeAttribute("tela-cheia");
+      }
+    }
+  });
 })();
