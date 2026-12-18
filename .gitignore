@@ -5,6 +5,7 @@ desktop.ini
 
 # Dependências e artefatos locais
 node_modules/
+.next/
 *.log
 
 # Ferramentas do agente (metadados do workspace, não do site)

@@ -2,9 +2,19 @@
   "name": "portfolio-flavio-carvalho",
   "version": "1.0.0",
   "private": true,
-  "type": "commonjs",
+  "type": "module",
   "description": "Portfólio pessoal de Flávio Carvalho — HTML/CSS/JS estático, sem build.",
   "scripts": {
-    "start": "node serve.js"
+    "dev": "next dev",
+    "build": "next build",
+    "start": "next start"
+  },
+  "devDependencies": {
+    "@types/node": "^26.6.12",
+    "@types/react": "^19.3.4",
+    "next": "^16.5.3",
+    "react": "^19.3.1",
+    "react-dom": "^19.3.1",
+    "typescript": "^7.1.2"
   }
 }
