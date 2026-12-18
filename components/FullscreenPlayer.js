@@ -42,6 +42,16 @@ export default function FullscreenPlayer({ video, onClose }) {
           allowFullScreen
         />
       </div>
+      {video.link && (
+        <a
+          className="fullscreen-player__link"
+          href={video.link}
+          target="_blank"
+          rel="noopener noreferrer"
+        >
+          Abrir no {video.link.includes("youtube") ? "YouTube" : "Vimeo"} ↗
+        </a>
+      )}
     </div>
   );
 }
