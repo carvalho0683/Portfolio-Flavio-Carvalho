@@ -249,32 +249,62 @@
     });
   });
 
-  /* --- Galeria de vídeos: clique na capa abre o player --- */
+  /* --- Galeria de vídeos: clique na capa abre player em TELA CHEIA --- */
+  var fullPlayer = document.getElementById("fullscreen-player");
+  var fullFrame = fullPlayer
+    ? fullPlayer.querySelector(".fullscreen-player__frame")
+    : null;
+
+  function abrirVideoFullscreen(url) {
+    if (!fullPlayer || !fullFrame) return;
+    fullFrame.innerHTML =
+      '<iframe src="' +
+      url +
+      '" title="Vídeo" allow="autoplay; fullscreen; picture-in-picture; encrypted-media" allowfullscreen></iframe>';
+    if (!fullPlayer.open && typeof fullPlayer.showModal === "function") {
+      fullPlayer.showModal();
+    }
+    var btn = fullPlayer.querySelector(".fullscreen-player__fechar");
+    if (btn) btn.focus();
+  }
+
+  function fecharVideoFullscreen() {
+    if (!fullPlayer || !fullFrame) return;
+    fullFrame.innerHTML = "";
+    if (fullPlayer.open && typeof fullPlayer.close === "function") {
+      fullPlayer.close();
+    }
+  }
+
   document.querySelectorAll(".video-card").forEach(function (card) {
     card.addEventListener("click", function () {
-      var player = card.closest(".modal__info").querySelector(".videos-player");
-      var frame = player.querySelector(".videos-player__frame");
-      if (!player || !frame) return;
-      frame.innerHTML =
-        '<iframe src="' +
-        card.getAttribute("data-video") +
-        '" title="Vídeo" allow="autoplay; fullscreen; picture-in-picture" allowfullscreen></iframe>';
-      player.hidden = false;
-      player.scrollIntoView({ behavior: "smooth", block: "center" });
+      abrirVideoFullscreen(card.getAttribute("data-video"));
     });
   });
 
-  document.querySelectorAll(".videos-player__fechar").forEach(function (btn) {
-    btn.addEventListener("click", function () {
-      var player = btn.closest(".videos-player");
-      player.querySelector(".videos-player__frame").innerHTML = "";
-      player.hidden = true;
+  if (fullPlayer) {
+    var btnFecharFull = fullPlayer.querySelector(".fullscreen-player__fechar");
+    if (btnFecharFull) {
+      btnFecharFull.addEventListener("click", fecharVideoFullscreen);
+    }
+    fullPlayer.addEventListener("click", function (e) {
+      if (e.target === fullPlayer) fecharVideoFullscreen();
     });
+    fullPlayer.addEventListener("cancel", fecharVideoFullscreen);
+  }
+
+  /* Remove players inline antigos (se ainda existirem no HTML) */
+  document.querySelectorAll(".videos-player").forEach(function (p) {
+    p.hidden = true;
   });
 
-  /* Tecla Esc sai da tela cheia e fecha modal */
+  /* Tecla Esc: fecha player fullscreen, depois tela cheia do modal */
   document.addEventListener("keydown", function (e) {
     if (e.key === "Escape") {
+      if (fullPlayer && fullPlayer.open) {
+        fecharVideoFullscreen();
+        return;
+      }
       var modalAberto = document.querySelector("dialog.modal-projeto[open]");
       if (modalAberto && modalAberto.hasAttribute("tela-cheia")) {
         modalAberto.removeAttribute("tela-cheia");
