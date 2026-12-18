@@ -40,6 +40,53 @@ export const metadata = {
   },
 };
 
+const SITE = "https://portfolio-flavio-carvalho.vercel.app";
+
+const jsonLd = {
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "Person",
+      "@id": `${SITE}/#flavio`,
+      name: "Flávio Carvalho",
+      url: `${SITE}/`,
+      image: `${SITE}/assets/og.png`,
+      jobTitle: "Designer, Diretor de Arte e Motion Designer",
+      description:
+        "Profissional de conteúdo, identidade e movimento: design gráfico, branding, motion design e audiovisual para marcas.",
+      sameAs: [
+        "https://www.linkedin.com/in/flaviocarvalho0683",
+        "https://www.behance.net/flaviocarvalho06",
+        "https://vimeo.com/user169325354",
+        "https://www.youtube.com/channel/UCjet9LbCl49CMbaDApXCpnQ",
+      ],
+      knowsAbout: [
+        "Design gráfico",
+        "Identidade visual",
+        "Motion design",
+        "Social media",
+        "Vídeo publicitário",
+      ],
+    },
+    {
+      "@type": "WebSite",
+      "@id": `${SITE}/#website`,
+      url: `${SITE}/`,
+      name: "Flávio Carvalho — Portfólio",
+      inLanguage: "pt-BR",
+      publisher: { "@id": `${SITE}/#flavio` },
+    },
+    {
+      "@type": "ProfilePage",
+      "@id": `${SITE}/#perfil`,
+      url: `${SITE}/`,
+      name: "Flávio Carvalho — Portfólio",
+      isPartOf: { "@id": `${SITE}/#website` },
+      mainEntity: { "@id": `${SITE}/#flavio` },
+    },
+  ],
+};
+
 export default function RootLayout({ children }) {
   return (
     <html lang="pt-BR" suppressHydrationWarning>
@@ -53,6 +100,10 @@ export default function RootLayout({ children }) {
         <link
           href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap"
           rel="stylesheet"
+        />
+        <script
+          type="application/ld+json"
+          dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }}
         />
         <script
           dangerouslySetInnerHTML={{
