@@ -1,28 +1,47 @@
 "use client";
 
-import { useState } from "react";
+import { useState, useEffect } from "react";
 
 export default function Header() {
   const [menuOpen, setMenuOpen] = useState(false);
+  const [theme, setTheme] = useState("light");
+  const [scrolled, setScrolled] = useState(false);
 
-  const toggleMenu = () => {
-    setMenuOpen((prev) => !prev);
+  useEffect(() => {
+    const saved = localStorage.getItem("theme") || "light";
+    setTheme(saved);
+    document.documentElement.setAttribute("data-theme", saved);
+  }, []);
+
+  useEffect(() => {
+    const onScroll = () => setScrolled(window.scrollY > 20);
+    window.addEventListener("scroll", onScroll, { passive: true });
+    return () => window.removeEventListener("scroll", onScroll);
+  }, []);
+
+  const toggleTheme = () => {
+    const next = theme === "light" ? "dark" : "light";
+    setTheme(next);
+    localStorage.setItem("theme", next);
+    document.documentElement.setAttribute("data-theme", next);
   };
 
-  const closeMenu = () => {
-    setMenuOpen(false);
-  };
+  const closeMenu = () => setMenuOpen(false);
 
   return (
-    <header className="site-head">
-      <div className="wrap site-head__inner">
-        <a className="site-logo" href="#topo">
-          Flávio Carvalho
+    <header className="header">
+      <div className="container header__inner">
+        <a href="#topo" className="header__logo">
+          Flávio<span>.</span>
         </a>
+
         <nav
-          className={`site-nav${menuOpen ? " is-open" : ""}`}
+          className={`header__nav${menuOpen ? " open" : ""}`}
           aria-label="Navegação principal"
         >
+          <a href="#topo" onClick={closeMenu}>
+            Início
+          </a>
           <a href="#trabalho" onClick={closeMenu}>
             Trabalho
           </a>
@@ -36,14 +55,24 @@ export default function Header() {
             Contato
           </a>
         </nav>
-        <button
-          className="menu-btn"
-          aria-label="Abrir menu"
-          aria-expanded={menuOpen}
-          onClick={toggleMenu}
-        >
-          {menuOpen ? "✕" : "☰"}
-        </button>
+
+        <div className="header__actions">
+          <button
+            className="theme-toggle"
+            onClick={toggleTheme}
+            aria-label="Alternar tema"
+          >
+            {theme === "light" ? "🌙" : "☀️"}
+          </button>
+          <button
+            className="menu-toggle"
+            onClick={() => setMenuOpen(!menuOpen)}
+            aria-label="Menu"
+            aria-expanded={menuOpen}
+          >
+            {menuOpen ? "✕" : "☰"}
+          </button>
+        </div>
       </div>
     </header>
   );

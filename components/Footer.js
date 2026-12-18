@@ -10,22 +10,42 @@ export default function Footer() {
   }, []);
 
   return (
-    <footer className="site-foot" aria-label="Rodapé">
-      <div className="wrap">
-        <div className="foot__esquerda">
-          <p>
-            <strong>Flávio Carvalho</strong> — conteúdo, identidade e movimento.
-          </p>
-          <p
-            style={{ fontSize: "0.8rem", color: "var(--stone)", marginTop: 6 }}
-          >
-            Projetos reais entregues com estratégia, design e execução técnica.
-          </p>
+    <footer className="footer">
+      <div className="container footer__inner">
+        <div className="footer__brand">
+          Flávio<span>.</span>
         </div>
-        <div className="foot__direita">
-          <p style={{ fontSize: "0.8rem", color: "var(--stone)", margin: 0 }}>
-            © {ano} Flávio Carvalho. Todos os direitos reservados.
-          </p>
+        <div className="footer__copy">
+          © {ano} Flávio Carvalho. Todos os direitos reservados.
+        </div>
+        <div className="footer__socials">
+          <a
+            href="https://www.linkedin.com/in/flaviocarvalho0683"
+            className="footer__social"
+            target="_blank"
+            rel="noopener"
+            aria-label="LinkedIn"
+          >
+            in
+          </a>
+          <a
+            href="https://www.behance.net/flaviocarvalho06"
+            className="footer__social"
+            target="_blank"
+            rel="noopener"
+            aria-label="Behance"
+          >
+            Be
+          </a>
+          <a
+            href="https://vimeo.com/user169325354"
+            className="footer__social"
+            target="_blank"
+            rel="noopener"
+            aria-label="Vimeo"
+          >
+            Vi
+          </a>
         </div>
       </div>
     </footer>

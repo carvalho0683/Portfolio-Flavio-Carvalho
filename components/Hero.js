@@ -1,34 +1,38 @@
 export default function Hero() {
   return (
-    <section className="hero" aria-label="Apresentação">
-      <div className="hero__video-wrap">
-        <div
-          className="hero__video"
-          role="img"
-          aria-label="Capa de vídeo imobiliário — real estate motion"
-        ></div>
-        <div className="hero__overlay"></div>
-        <div className="hero__grade"></div>
-      </div>
-
-      <div className="hero__texto">
-        <span className="hero__kicker">Flávio Carvalho</span>
-        <h1 className="hero__titulo">Conteúdo, identidade e movimento.</h1>
-        <p className="hero__lead">
-          Transformo ideias em marcas memoráveis. Do logo reveal ao vídeo
-          imobiliário, cada projeto é pensado para comunicar com precisão, ritmo
-          e propósito — no digital e no impresso.
-        </p>
-        <div className="hero__acoes">
-          <a href="#trabalho" className="btn btn--primario">
-            Ver trabalho real
-            <span className="btn__seta" aria-hidden="true">
-              →
-            </span>
-          </a>
-          <a href="#contato" className="btn btn--secundario">
-            Começar um projeto
-          </a>
+    <section className="hero" id="topo">
+      <div className="container hero__content">
+        <div className="hero__text">
+          <div className="hero__badge">
+            <span className="hero__badge-dot"></span>
+            Disponível para novos projetos
+          </div>
+          <h1 className="hero__title">
+            Olá, eu sou <span>Flávio Carvalho</span>
+          </h1>
+          <p className="hero__subtitle">
+            Analista de marketing, designer gráfico e editor de vídeo.
+            Transformo ideias em marcas memoráveis com conteúdo, identidade e
+            movimento.
+          </p>
+          <div className="hero__buttons">
+            <a href="#trabalho" className="btn btn--primary">
+              Ver projetos →
+            </a>
+            <a href="#contato" className="btn btn--secondary">
+              Falar comigo
+            </a>
+          </div>
+        </div>
+        <div className="hero__image">
+          <div className="hero__image-wrapper">
+            <img
+              src="/assets/perfil.jpg"
+              alt="Flávio Carvalho"
+              width="480"
+              height="480"
+            />
+          </div>
         </div>
       </div>
     </section>

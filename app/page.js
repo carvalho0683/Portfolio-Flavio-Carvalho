@@ -3,7 +3,7 @@
 import { useState, useEffect, useCallback } from "react";
 import Header from "@/components/Header";
 import Hero from "@/components/Hero";
-import Projects from "@/components/Projects";
+import Portfolio from "@/components/Portfolio";
 import Services from "@/components/Services";
 import About from "@/components/About";
 import Contact from "@/components/Contact";
@@ -25,15 +25,10 @@ export default function HomePage() {
     window.history.pushState(null, "", window.location.pathname);
   }, []);
 
-  const handleOpenVideo = useCallback((url) => {
-    setVideoUrl(url);
-  }, []);
+  const handleOpenVideo = useCallback((url) => setVideoUrl(url), []);
+  const handleCloseVideo = useCallback(() => setVideoUrl(null), []);
 
-  const handleCloseVideo = useCallback(() => {
-    setVideoUrl(null);
-  }, []);
-
-  /* Abrir modal via hash na URL */
+  /* Abrir modal via hash */
   useEffect(() => {
     const hash = window.location.hash.replace("#", "");
     if (hash && hash.startsWith("modal-")) {
@@ -41,31 +36,41 @@ export default function HomePage() {
     }
   }, []);
 
-  /* Tecla Esc: fecha player fullscreen, depois modal */
+  /* Reveal on scroll */
   useEffect(() => {
-    const handleKeyDown = (e) => {
+    const observer = new IntersectionObserver(
+      (entries) => {
+        entries.forEach((entry) => {
+          if (entry.isIntersecting) {
+            entry.target.classList.add("visible");
+            observer.unobserve(entry.target);
+          }
+        });
+      },
+      { threshold: 0.1, rootMargin: "0px 0px -40px 0px" },
+    );
+    document.querySelectorAll(".reveal").forEach((el) => observer.observe(el));
+    return () => observer.disconnect();
+  }, []);
+
+  /* Esc key */
+  useEffect(() => {
+    const onKey = (e) => {
       if (e.key === "Escape") {
-        if (videoUrl) {
-          handleCloseVideo();
-          return;
-        }
-        const dialog = document.querySelector("dialog.modal-projeto[open]");
-        if (dialog && dialog.hasAttribute("tela-cheia")) {
-          dialog.removeAttribute("tela-cheia");
-        }
+        if (videoUrl) handleCloseVideo();
       }
     };
-    document.addEventListener("keydown", handleKeyDown);
-    return () => document.removeEventListener("keydown", handleKeyDown);
+    document.addEventListener("keydown", onKey);
+    return () => document.removeEventListener("keydown", onKey);
   }, [videoUrl, handleCloseVideo]);
 
   return (
     <>
       <Header />
-      <main id="topo">
+      <main>
         <Hero />
-        <Projects onOpenModal={handleOpenModal} />
-        <Services onOpenModal={handleOpenModal} />
+        <Portfolio onOpenModal={handleOpenModal} />
+        <Services />
         <About />
         <Contact />
       </main>

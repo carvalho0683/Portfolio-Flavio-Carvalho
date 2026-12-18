@@ -2,50 +2,6 @@
 
 import { useRef, useEffect, useCallback } from "react";
 
-const CloseIcon = () => (
-  <svg
-    viewBox="0 0 24 24"
-    width="20"
-    height="20"
-    fill="none"
-    stroke="currentColor"
-    strokeWidth="2"
-    strokeLinecap="round"
-    aria-hidden="true"
-  >
-    <path d="M18 6 6 18M6 6l12 12" />
-  </svg>
-);
-
-const FullscreenIcon = () => (
-  <svg
-    viewBox="0 0 24 24"
-    width="22"
-    height="22"
-    fill="none"
-    stroke="currentColor"
-    strokeWidth="2"
-    strokeLinecap="round"
-    aria-hidden="true"
-  >
-    <path d="M8 3H3v5M16 3h5v5M8 21H3v-5M16 21h5v-5" />
-  </svg>
-);
-
-const PlayIcon = () => (
-  <svg
-    viewBox="0 0 24 24"
-    width="20"
-    height="20"
-    fill="currentColor"
-    aria-hidden="true"
-  >
-    <path d="M8 5v14l11-7z" />
-  </svg>
-);
-
-/* ========================= DADOS DOS MODAIS ========================= */
-
 const modais = [
   {
     id: "modal-consorti-identidade",
@@ -60,38 +16,37 @@ const modais = [
     galeria: [
       {
         src: "/assets/projetos/consorti-design/00-capa.webp",
-        alt: "Consorti Identidade — Capa",
+        alt: "Consorti — Capa",
       },
       {
         src: "/assets/projetos/consorti-design/01.webp",
-        alt: "Consorti Identidade — Lâmina 1",
+        alt: "Consorti — Lâmina 1",
       },
       {
         src: "/assets/projetos/consorti-design/02.webp",
-        alt: "Consorti Identidade — Lâmina 2",
+        alt: "Consorti — Lâmina 2",
       },
       {
         src: "/assets/projetos/consorti-design/03.webp",
-        alt: "Consorti Identidade — Lâmina 3",
+        alt: "Consorti — Lâmina 3",
       },
       {
         src: "/assets/projetos/consorti-design/04.webp",
-        alt: "Consorti Identidade — Lâmina 4",
+        alt: "Consorti — Lâmina 4",
       },
       {
         src: "/assets/projetos/consorti-design/05.webp",
-        alt: "Consorti Identidade — Lâmina 5",
+        alt: "Consorti — Lâmina 5",
       },
       {
         src: "/assets/projetos/consorti-design/06.webp",
-        alt: "Consorti Identidade — Lâmina 6",
+        alt: "Consorti — Lâmina 6",
       },
       {
         src: "/assets/projetos/consorti-design/07.webp",
-        alt: "Consorti Identidade — Lâmina 7",
+        alt: "Consorti — Lâmina 7",
       },
     ],
-    temTelaCheia: false,
   },
   {
     id: "modal-rede-fitness",
@@ -107,7 +62,6 @@ const modais = [
       src: `/assets/projetos/rede-fitness/${String(i + 1).padStart(2, "0")}.webp`,
       alt: `Rede Fitness — Lâmina ${i + 1}`,
     })),
-    temTelaCheia: false,
   },
   {
     id: "modal-addlife-motion",
@@ -121,9 +75,8 @@ const modais = [
       "Campanha de lançamento executada com identidade coesa em todos os canais digitais.",
     galeria: Array.from({ length: 15 }, (_, i) => ({
       src: `/assets/projetos/addlife-motion/${String(i + 1).padStart(2, "0")}.webp`,
-      alt: `AddLife Motion — Lâmina ${i + 1}`,
+      alt: `AddLife — Lâmina ${i + 1}`,
     })),
-    temTelaCheia: false,
   },
   {
     id: "modal-real-estate-video",
@@ -165,11 +118,10 @@ const modais = [
         alt: "Real Estate — Lâmina 6",
       },
     ],
-    temTelaCheia: false,
   },
   {
     id: "modal-carrossel-clinica",
-    titulo: "Clínica Dr. Alexandre Melo — Carrossel",
+    titulo: "Clínica Dr. Alexandre — Carrossel",
     categoria: "Redes sociais",
     desafio:
       "Criar carrosséis e peças para Instagram de clínica médica, comunicando profissionalismo e cuidado.",
@@ -180,18 +132,17 @@ const modais = [
     galeria: [
       {
         src: "/assets/projetos/carrossel-clinica/01.webp",
-        alt: "Carrossel Clínica — Lâmina 1",
+        alt: "Carrossel — Lâmina 1",
       },
       {
         src: "/assets/projetos/carrossel-clinica/02.webp",
-        alt: "Carrossel Clínica — Lâmina 2",
+        alt: "Carrossel — Lâmina 2",
       },
       {
         src: "/assets/projetos/carrossel-clinica/03.webp",
-        alt: "Carrossel Clínica — Lâmina 3",
+        alt: "Carrossel — Lâmina 3",
       },
     ],
-    temTelaCheia: false,
   },
   {
     id: "modal-portfolio-flavio",
@@ -206,36 +157,34 @@ const modais = [
     galeria: [
       {
         src: "/assets/projetos/portfolio-flavio/00-capa.webp",
-        alt: "Portfólio Flávio — Capa",
+        alt: "Portfólio — Capa",
       },
       {
         src: "/assets/projetos/portfolio-flavio/01.jpg",
-        alt: "Portfólio Flávio — Lâmina 1",
+        alt: "Portfólio — Lâmina 1",
       },
       {
         src: "/assets/projetos/portfolio-flavio/02.jpg",
-        alt: "Portfólio Flávio — Lâmina 2",
+        alt: "Portfólio — Lâmina 2",
       },
       {
         src: "/assets/projetos/portfolio-flavio/03.jpg",
-        alt: "Portfólio Flávio — Lâmina 3",
+        alt: "Portfólio — Lâmina 3",
       },
       {
         src: "/assets/projetos/portfolio-flavio/04.jpg",
-        alt: "Portfólio Flávio — Lâmina 4",
+        alt: "Portfólio — Lâmina 4",
       },
       {
         src: "/assets/projetos/portfolio-flavio/05.jpg",
-        alt: "Portfólio Flávio — Lâmina 5",
+        alt: "Portfólio — Lâmina 5",
       },
       {
         src: "/assets/projetos/portfolio-flavio/06.jpg",
-        alt: "Portfólio Flávio — Lâmina 6",
+        alt: "Portfólio — Lâmina 6",
       },
     ],
-    temTelaCheia: false,
   },
-  /* Olegário 01-05 */
   {
     id: "modal-olegario-01",
     titulo: "Olegário — Caso 01",
@@ -247,12 +196,8 @@ const modais = [
     resultado:
       "Material pronto para apresentação e impressão, com identidade visual coesa.",
     galeria: [
-      {
-        src: "/assets/cases/olegario/foto-01.jpg",
-        alt: "Olegário Caso 01 — Lâmina 1",
-      },
+      { src: "/assets/cases/olegario/foto-01.jpg", alt: "Olegário 01" },
     ],
-    temTelaCheia: true,
   },
   {
     id: "modal-olegario-02",
@@ -265,12 +210,8 @@ const modais = [
     resultado:
       "Identidade aplicada com consistência em todos os materiais físicos.",
     galeria: [
-      {
-        src: "/assets/cases/olegario/foto-02.jpg",
-        alt: "Olegário Caso 02 — Lâmina 1",
-      },
+      { src: "/assets/cases/olegario/foto-02.jpg", alt: "Olegário 02" },
     ],
-    temTelaCheia: true,
   },
   {
     id: "modal-olegario-03",
@@ -282,12 +223,8 @@ const modais = [
     resultado:
       "Campanha executada com identidade coesa e materiais prontos para impressão.",
     galeria: [
-      {
-        src: "/assets/cases/olegario/foto-03.jpg",
-        alt: "Olegário Caso 03 — Lâmina 1",
-      },
+      { src: "/assets/cases/olegario/foto-03.jpg", alt: "Olegário 03" },
     ],
-    temTelaCheia: true,
   },
   {
     id: "modal-olegario-04",
@@ -298,12 +235,8 @@ const modais = [
     entrega: "Diagramação de catálogo, apresentação e arquivos para impressão.",
     resultado: "Material editorial pronto para publicação e distribuição.",
     galeria: [
-      {
-        src: "/assets/cases/olegario/foto-04.jpg",
-        alt: "Olegário Caso 04 — Lâmina 1",
-      },
+      { src: "/assets/cases/olegario/foto-04.jpg", alt: "Olegário 04" },
     ],
-    temTelaCheia: true,
   },
   {
     id: "modal-olegario-05",
@@ -314,45 +247,35 @@ const modais = [
     entrega: "Peças gráficas, sinalização e materiais para impressão.",
     resultado: "Peças entregues com identidade visual alinhada à marca.",
     galeria: [
-      {
-        src: "/assets/cases/olegario/foto-05.jpg",
-        alt: "Olegário Caso 05 — Lâmina 1",
-      },
+      { src: "/assets/cases/olegario/foto-05.jpg", alt: "Olegário 05" },
     ],
-    temTelaCheia: true,
   },
 ];
-
-/* ========================= MODAIS DE VÍDEO ========================= */
 
 const videosVimeo = [
   {
     data: "https://player.vimeo.com/video/1017710587?autoplay=1",
     thumb: "/assets/thumbs/vimeo-addlife.jpg",
-    alt: "Lançamento I Chroma II — AddLife",
+    alt: "Lançamento I Chroma II",
     titulo: "Lançamento I Chroma II — AddLife",
-    ariaLabel: "Assistir: Lançamento I Chroma II — AddLife",
   },
   {
     data: "https://player.vimeo.com/video/805693168?autoplay=1",
     thumb: "/assets/thumbs/vimeo-caparao.jpg",
-    alt: "Caparao SOUL — Empreendimento",
+    alt: "Caparao SOUL",
     titulo: "Caparao SOUL — Imobiliário",
-    ariaLabel: "Assistir: Caparao SOUL — Empreendimento",
   },
   {
     data: "https://player.vimeo.com/video/805693785?autoplay=1",
     thumb: "/assets/thumbs/vimeo-caparao-story.jpg",
-    alt: "Caparao SOUL — Story",
+    alt: "Caparao SOUL Story",
     titulo: "Caparao SOUL — Story",
-    ariaLabel: "Assistir: Caparao SOUL — Story",
   },
   {
     data: "https://player.vimeo.com/video/805694356?autoplay=1",
     thumb: "/assets/thumbs/vimeo-reels.jpg",
-    alt: "Reels — Motion",
+    alt: "Reels Motion",
     titulo: "Reels — Motion",
-    ariaLabel: "Assistir: Reels — Motion",
   },
 ];
 
@@ -360,237 +283,159 @@ const videosYouTube = [
   {
     data: "https://www.youtube.com/embed/_YKD0LC5TAc?autoplay=1",
     thumb: "/assets/thumbs/yt-addlife.jpg",
-    alt: "Demonstração de Produto AddLife",
-    titulo: "Demonstração de Produto — AddLife",
-    ariaLabel: "Assistir: Demonstração de Produto AddLife",
+    alt: "Demonstração AddLife",
+    titulo: "Demonstração — AddLife",
   },
   {
     data: "https://www.youtube.com/embed/mNvHQAthS1M?autoplay=1",
     thumb: "/assets/thumbs/yt-imobiliario.jpg",
-    alt: "Design e Motion Graphics Imobiliário",
+    alt: "Motion Imobiliário",
     titulo: "Motion Graphics — Imobiliário",
-    ariaLabel: "Assistir: Design e Motion Graphics Imobiliário",
   },
   {
     data: "https://www.youtube.com/embed/VBu5OkemhLI?autoplay=1",
     thumb: "/assets/thumbs/yt-antares.jpg",
-    alt: "Vídeo Institucional Antares Plásticos",
-    titulo: "Institucional — Antares Plásticos",
-    ariaLabel: "Assistir: Vídeo Institucional Antares Plásticos",
+    alt: "Antares Plásticos",
+    titulo: "Institucional — Antares",
   },
   {
     data: "https://www.youtube.com/embed/B46Gu92O6E8?autoplay=1",
     thumb: "/assets/thumbs/yt-novembro.jpg",
-    alt: "Novembro Azul — Prevenção",
+    alt: "Novembro Azul",
     titulo: "Novembro Azul — Motion",
-    ariaLabel: "Assistir: Novembro Azul — Prevenção",
   },
 ];
 
-/* ========================= COMPONENTE ========================= */
-
 export default function Modals({ openModal, onCloseModal, onOpenVideo }) {
-  const dialogRef = useRef(null);
-  const telaCheiaRef = useRef(false);
+  const overlayRef = useRef(null);
 
   useEffect(() => {
-    const dialog = dialogRef.current;
-    if (!dialog) return;
+    const overlay = overlayRef.current;
+    if (!overlay) return;
 
     if (openModal) {
-      if (!dialog.open) {
-        dialog.showModal();
-        document.body.style.overflow = "hidden";
-      }
+      overlay.classList.add("active");
+      document.body.style.overflow = "hidden";
     } else {
-      if (dialog.open) {
-        dialog.close();
-        document.body.style.overflow = "";
-      }
+      overlay.classList.remove("active");
+      document.body.style.overflow = "";
     }
   }, [openModal]);
 
   const handleClose = useCallback(() => {
-    telaCheiaRef.current = false;
     document.body.style.overflow = "";
     onCloseModal();
   }, [onCloseModal]);
 
-  const handleBackdropClick = useCallback(
+  const handleBackdrop = useCallback(
     (e) => {
-      if (e.target === dialogRef.current) {
-        handleClose();
-      }
+      if (e.target === overlayRef.current) handleClose();
     },
     [handleClose],
   );
 
-  const toggleTelaCheia = useCallback(() => {
-    const dialog = dialogRef.current;
-    if (!dialog) return;
-    if (dialog.hasAttribute("tela-cheia")) {
-      dialog.removeAttribute("tela-cheia");
-      telaCheiaRef.current = false;
-    } else {
-      dialog.setAttribute("tela-cheia", "");
-      telaCheiaRef.current = true;
-    }
-    document.body.style.overflow = "hidden";
-  }, []);
-
-  const handleGalleryImageClick = useCallback((img) => {
-    const dialog = dialogRef.current;
-    if (!dialog) return;
-    dialog.setAttribute("tela-cheia", "");
-    telaCheiaRef.current = true;
-    document.body.style.overflow = "hidden";
-    setTimeout(() => {
-      img.scrollIntoView({
-        behavior: "smooth",
-        block: "center",
-        inline: "center",
-      });
-    }, 100);
-  }, []);
-
   const modalData = modais.find((m) => m.id === openModal);
-  const isVideoModal =
-    openModal === "modal-vimeo" || openModal === "modal-youtube";
+  const isVimeo = openModal === "modal-vimeo";
+  const isYouTube = openModal === "modal-youtube";
+  const isVideoModal = isVimeo || isYouTube;
 
-  let modalTitulo = "";
-  let modalCategoria = "";
-  let modalGaleria = [];
-  let modalDesafio = "";
-  let modalEntrega = "";
-  let modalResultado = "";
-  let modalTemTelaCheia = false;
+  let titulo = "";
+  let categoria = "";
+  let desafio = "";
+  let entrega = "";
+  let resultado = "";
+  let galeria = [];
+  let videos = [];
 
   if (modalData) {
-    modalTitulo = modalData.titulo;
-    modalCategoria = modalData.categoria;
-    modalGaleria = modalData.galeria;
-    modalDesafio = modalData.desafio;
-    modalEntrega = modalData.entrega;
-    modalResultado = modalData.resultado;
-    modalTemTelaCheia = modalData.temTelaCheia;
-  } else if (openModal === "modal-vimeo") {
-    modalTitulo = "Vimeo — Vídeos Flávio Carvalho";
-    modalCategoria = "Audiovisual · Motion";
-    modalDesafio =
+    ({ titulo, categoria, desafio, entrega, resultado, galeria } = modalData);
+  } else if (isVimeo) {
+    titulo = "Vimeo — Vídeos Flávio Carvalho";
+    categoria = "Audiovisual · Motion";
+    desafio =
       "Canal com seleção de vídeos publicitários, conteúdo institucional e motion design produzidos para clientes e projetos próprios.";
-    modalResultado =
+    resultado =
       "Mais de 100 vídeos publicados com foco em storytelling visual e identidade de marca.";
-    modalTemTelaCheia = true;
-  } else if (openModal === "modal-youtube") {
-    modalTitulo = "YouTube — Canal Flávio Carvalho";
-    modalCategoria = "Vídeo · Conteúdo";
-    modalDesafio =
+    videos = videosVimeo;
+  } else if (isYouTube) {
+    titulo = "YouTube — Canal Flávio Carvalho";
+    categoria = "Vídeo · Conteúdo";
+    desafio =
       "Canal com tutoriais, making-of, cases de projeto e conteúdos sobre design, identidade visual e audiovisual.";
-    modalResultado =
+    resultado =
       "Conteúdo regular sobre processos criativos e entregas de projetos.";
-    modalTemTelaCheia = true;
+    videos = videosYouTube;
   }
 
-  const videos =
-    openModal === "modal-vimeo"
-      ? videosVimeo
-      : openModal === "modal-youtube"
-        ? videosYouTube
-        : [];
-
   return (
-    <dialog
-      className="modal-projeto"
-      ref={dialogRef}
-      onClick={handleBackdropClick}
-      onCancel={(e) => {
-        e.preventDefault();
-        handleClose();
-      }}
-    >
-      <div className="modal__conteudo">
-        <button
-          className="modal__fechar"
-          aria-label="Fechar"
-          onClick={handleClose}
-        >
-          <CloseIcon />
-        </button>
-        {modalTemTelaCheia && (
+    <div className="modal-overlay" ref={overlayRef} onClick={handleBackdrop}>
+      <div className="modal">
+        <div className="modal__header">
+          <h3 className="modal__title">{titulo}</h3>
           <button
-            className="modal__tela-cheia"
-            aria-label="Tela cheia"
-            onClick={toggleTelaCheia}
+            className="modal__close"
+            onClick={handleClose}
+            aria-label="Fechar"
           >
-            <FullscreenIcon />
+            ✕
           </button>
-        )}
-        <div className="modal__corpo">
-          {modalGaleria.length > 0 && (
-            <div className="modal__galeria">
-              {modalGaleria.map((img, i) => (
-                <img
-                  key={i}
-                  src={img.src}
-                  alt={img.alt}
-                  loading="lazy"
-                  width="1200"
-                  height="800"
-                  onClick={(e) => handleGalleryImageClick(e.target)}
-                />
+        </div>
+        <div className="modal__body">
+          {galeria.length > 0 && (
+            <div className="modal__gallery">
+              {galeria.map((img, i) => (
+                <img key={i} src={img.src} alt={img.alt} loading="lazy" />
               ))}
             </div>
           )}
           <div className="modal__info">
-            <h3>{modalTitulo}</h3>
             <p>
-              <strong>Categoria:</strong> {modalCategoria}
+              <strong>Categoria:</strong> {categoria}
             </p>
             <p>
               <strong>{isVideoModal ? "Descrição" : "Desafio"}:</strong>{" "}
-              {modalDesafio}
+              {desafio}
             </p>
             {!isVideoModal && (
               <>
                 <p>
-                  <strong>Entrega:</strong> {modalEntrega}
+                  <strong>Entrega:</strong> {entrega}
                 </p>
                 <p>
-                  <strong>Resultado:</strong> {modalResultado}
+                  <strong>Resultado:</strong> {resultado}
                 </p>
               </>
             )}
             {isVideoModal && (
-              <div className="videos-galeria">
-                {videos.map((video, i) => (
-                  <button
+              <div className="video-grid">
+                {videos.map((v, i) => (
+                  <div
                     key={i}
                     className="video-card"
-                    type="button"
-                    data-video={video.data}
-                    aria-label={video.ariaLabel}
-                    onClick={() => onOpenVideo(video.data)}
+                    onClick={() => onOpenVideo(v.data)}
                   >
-                    <img src={video.thumb} alt={video.alt} />
-                    <span className="video-card__play" aria-hidden="true">
-                      <PlayIcon />
-                    </span>
-                    <span className="video-card__titulo">{video.titulo}</span>
-                  </button>
+                    <img src={v.thumb} alt={v.alt} />
+                    <div className="video-card__play">▶</div>
+                    <div className="video-card__title">{v.titulo}</div>
+                  </div>
                 ))}
               </div>
             )}
             {isVideoModal && (
               <p>
-                <strong>Resultado:</strong> {modalResultado}
+                <strong>Resultado:</strong> {resultado}
               </p>
             )}
-            <a href="#contato" className="btn btn--primario">
+            <a
+              href="#contato"
+              className="btn btn--primary"
+              onClick={handleClose}
+            >
               Quer um projeto como este?
             </a>
           </div>
         </div>
       </div>
-    </dialog>
+    </div>
   );
 }
