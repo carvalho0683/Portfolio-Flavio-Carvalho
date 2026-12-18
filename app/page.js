@@ -13,7 +13,7 @@ import FullscreenPlayer from "@/components/FullscreenPlayer";
 
 export default function HomePage() {
   const [openModal, setOpenModal] = useState(null);
-  const [videoUrl, setVideoUrl] = useState(null);
+  const [video, setVideo] = useState(null);
 
   const handleOpenModal = useCallback((id) => {
     setOpenModal(id);
@@ -25,8 +25,8 @@ export default function HomePage() {
     window.history.pushState(null, "", window.location.pathname);
   }, []);
 
-  const handleOpenVideo = useCallback((url) => setVideoUrl(url), []);
-  const handleCloseVideo = useCallback(() => setVideoUrl(null), []);
+  const handleOpenVideo = useCallback((v) => setVideo(v), []);
+  const handleCloseVideo = useCallback(() => setVideo(null), []);
 
   /* Abrir modal via hash */
   useEffect(() => {
@@ -57,12 +57,13 @@ export default function HomePage() {
   useEffect(() => {
     const onKey = (e) => {
       if (e.key === "Escape") {
-        if (videoUrl) handleCloseVideo();
+        if (video) handleCloseVideo();
+        else if (openModal) handleCloseModal();
       }
     };
     document.addEventListener("keydown", onKey);
     return () => document.removeEventListener("keydown", onKey);
-  }, [videoUrl, handleCloseVideo]);
+  }, [video, openModal, handleCloseVideo, handleCloseModal]);
 
   return (
     <>
@@ -80,7 +81,7 @@ export default function HomePage() {
         onCloseModal={handleCloseModal}
         onOpenVideo={handleOpenVideo}
       />
-      <FullscreenPlayer videoUrl={videoUrl} onClose={handleCloseVideo} />
+      <FullscreenPlayer video={video} onClose={handleCloseVideo} />
     </>
   );
 }

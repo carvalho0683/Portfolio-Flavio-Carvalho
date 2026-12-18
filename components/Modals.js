@@ -1,6 +1,7 @@
 "use client";
 
 import { useRef, useEffect, useCallback } from "react";
+import { videosVimeo, videosYouTube } from "@/components/data/videos";
 
 const modais = [
   {
@@ -252,60 +253,6 @@ const modais = [
   },
 ];
 
-const videosVimeo = [
-  {
-    data: "https://player.vimeo.com/video/1017710587?autoplay=1",
-    thumb: "/assets/thumbs/vimeo-addlife.jpg",
-    alt: "Lançamento I Chroma II",
-    titulo: "Lançamento I Chroma II — AddLife",
-  },
-  {
-    data: "https://player.vimeo.com/video/805693168?autoplay=1",
-    thumb: "/assets/thumbs/vimeo-caparao.jpg",
-    alt: "Caparao SOUL",
-    titulo: "Caparao SOUL — Imobiliário",
-  },
-  {
-    data: "https://player.vimeo.com/video/805693785?autoplay=1",
-    thumb: "/assets/thumbs/vimeo-caparao-story.jpg",
-    alt: "Caparao SOUL Story",
-    titulo: "Caparao SOUL — Story",
-  },
-  {
-    data: "https://player.vimeo.com/video/805694356?autoplay=1",
-    thumb: "/assets/thumbs/vimeo-reels.jpg",
-    alt: "Reels Motion",
-    titulo: "Reels — Motion",
-  },
-];
-
-const videosYouTube = [
-  {
-    data: "https://www.youtube.com/embed/_YKD0LC5TAc?autoplay=1",
-    thumb: "/assets/thumbs/yt-addlife.jpg",
-    alt: "Demonstração AddLife",
-    titulo: "Demonstração — AddLife",
-  },
-  {
-    data: "https://www.youtube.com/embed/mNvHQAthS1M?autoplay=1",
-    thumb: "/assets/thumbs/yt-imobiliario.jpg",
-    alt: "Motion Imobiliário",
-    titulo: "Motion Graphics — Imobiliário",
-  },
-  {
-    data: "https://www.youtube.com/embed/VBu5OkemhLI?autoplay=1",
-    thumb: "/assets/thumbs/yt-antares.jpg",
-    alt: "Antares Plásticos",
-    titulo: "Institucional — Antares",
-  },
-  {
-    data: "https://www.youtube.com/embed/B46Gu92O6E8?autoplay=1",
-    thumb: "/assets/thumbs/yt-novembro.jpg",
-    alt: "Novembro Azul",
-    titulo: "Novembro Azul — Motion",
-  },
-];
-
 export default function Modals({ openModal, onCloseModal, onOpenVideo }) {
   const overlayRef = useRef(null);
 
@@ -353,17 +300,15 @@ export default function Modals({ openModal, onCloseModal, onOpenVideo }) {
     titulo = "Vimeo — Vídeos Flávio Carvalho";
     categoria = "Audiovisual · Motion";
     desafio =
-      "Canal com seleção de vídeos publicitários, conteúdo institucional e motion design produzidos para clientes e projetos próprios.";
-    resultado =
-      "Mais de 100 vídeos publicados com foco em storytelling visual e identidade de marca.";
+      "Canal com os vídeos publicitários, reels, institucionais e motion design produzidos para clientes e projetos próprios — incluindo peças verticais 1080x1920 para redes sociais.";
+    resultado = `${videosVimeo.length} vídeos publicados com foco em storytelling visual e identidade de marca.`;
     videos = videosVimeo;
   } else if (isYouTube) {
     titulo = "YouTube — Canal Flávio Carvalho";
     categoria = "Vídeo · Conteúdo";
     desafio =
-      "Canal com tutoriais, making-of, cases de projeto e conteúdos sobre design, identidade visual e audiovisual.";
-    resultado =
-      "Conteúdo regular sobre processos criativos e entregas de projetos.";
+      "Canal com cases de projeto, campanhas (Novembro Azul, noite italiana), vídeos institucionais, Shorts e making-of sobre design, identidade visual e audiovisual.";
+    resultado = `${videosYouTube.length} vídeos publicados, entre Shorts verticais e vídeos institucionais.`;
     videos = videosYouTube;
   }
 
@@ -408,15 +353,29 @@ export default function Modals({ openModal, onCloseModal, onOpenVideo }) {
             )}
             {isVideoModal && (
               <div className="video-grid">
-                {videos.map((v, i) => (
+                {videos.map((v) => (
                   <div
-                    key={i}
+                    key={v.src}
                     className="video-card"
-                    onClick={() => onOpenVideo(v.data)}
+                    onClick={() => onOpenVideo(v)}
                   >
-                    <img src={v.thumb} alt={v.alt} />
-                    <div className="video-card__play">▶</div>
-                    <div className="video-card__title">{v.titulo}</div>
+                    <div
+                      className="video-card__media"
+                      style={{ aspectRatio: `${v.w} / ${v.h}` }}
+                    >
+                      <img src={v.thumb} alt={v.titulo} loading="lazy" />
+                      <div className="video-card__play">▶</div>
+                    </div>
+                    <div className="video-card__title">
+                      {v.titulo}
+                      <span className="video-card__meta">
+                        {v.h > v.w
+                          ? "Vertical · 9:16"
+                          : v.h === v.w
+                            ? "Quadrado · 1:1"
+                            : "Horizontal · 16:9"}
+                      </span>
+                    </div>
                   </div>
                 ))}
               </div>

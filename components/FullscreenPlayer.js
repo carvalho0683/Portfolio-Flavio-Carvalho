@@ -2,23 +2,25 @@
 
 import { useRef, useEffect, useCallback } from "react";
 
-export default function FullscreenPlayer({ videoUrl, onClose }) {
+export default function FullscreenPlayer({ video, onClose }) {
   const ref = useRef(null);
 
   useEffect(() => {
-    if (videoUrl) {
+    if (video) {
       document.body.style.overflow = "hidden";
     } else {
       document.body.style.overflow = "";
     }
-  }, [videoUrl]);
+  }, [video]);
 
   const handleClose = useCallback(() => {
     document.body.style.overflow = "";
     onClose();
   }, [onClose]);
 
-  if (!videoUrl) return null;
+  if (!video) return null;
+
+  const ratio = video.w && video.h ? video.w / video.h : 16 / 9;
 
   return (
     <div className="fullscreen-player" ref={ref}>
@@ -29,10 +31,13 @@ export default function FullscreenPlayer({ videoUrl, onClose }) {
       >
         ✕
       </button>
-      <div className="fullscreen-player__frame">
+      <div
+        className="fullscreen-player__frame"
+        style={{ "--ar": String(ratio) }}
+      >
         <iframe
-          src={videoUrl}
-          title="Vídeo"
+          src={video.src}
+          title={video.titulo || "Vídeo"}
           allow="autoplay; fullscreen; picture-in-picture; encrypted-media"
           allowFullScreen
         />

@@ -10,6 +10,8 @@ const projetos = [
     categoriaLabel: "Identidade Visual",
     desc: "Identidade visual completa para a Consorti Precatórios.",
     capa: "/assets/projetos/consorti-design/00-capa.webp",
+    w: 808,
+    h: 632,
     alt: "Consorti Identidade Visual",
   },
   {
@@ -19,6 +21,8 @@ const projetos = [
     categoriaLabel: "Posicionamento",
     desc: "Estratégia de marca e carrosséis para rede de academias.",
     capa: "/assets/projetos/rede-fitness/01.webp",
+    w: 1400,
+    h: 781,
     alt: "Rede Fitness",
   },
   {
@@ -28,6 +32,8 @@ const projetos = [
     categoriaLabel: "Motion Design",
     desc: "Plano de divulgação multi-plataforma com motion graphics.",
     capa: "/assets/projetos/addlife-motion/01.webp",
+    w: 1400,
+    h: 991,
     alt: "AddLife Motion",
   },
   {
@@ -37,6 +43,8 @@ const projetos = [
     categoriaLabel: "Vídeo Imobiliário",
     desc: "Vídeos de marketing imobiliário e motion graphics.",
     capa: "/assets/projetos/real-estate-video/00-capa.webp",
+    w: 1240,
+    h: 692,
     alt: "Real Estate Vídeo",
   },
   {
@@ -46,6 +54,8 @@ const projetos = [
     categoriaLabel: "Redes Sociais",
     desc: "Carrosséis e peças para Instagram de clínica médica.",
     capa: "/assets/projetos/carrossel-clinica/01.webp",
+    w: 1400,
+    h: 991,
     alt: "Carrossel Clínica",
   },
   {
@@ -55,6 +65,8 @@ const projetos = [
     categoriaLabel: "Portfólio",
     desc: "Design editorial e decks de apresentação profissional.",
     capa: "/assets/projetos/portfolio-flavio/00-capa.webp",
+    w: 842,
+    h: 596,
     alt: "Portfólio Flávio",
   },
   {
@@ -64,6 +76,8 @@ const projetos = [
     categoriaLabel: "Editorial",
     desc: "Material editorial para apresentação institucional.",
     capa: "/assets/cases/olegario/foto-01.jpg",
+    w: 1024,
+    h: 1280,
     alt: "Olegário Caso 01",
   },
   {
@@ -73,6 +87,8 @@ const projetos = [
     categoriaLabel: "Identidade Visual",
     desc: "Identidade visual aplicada a materiais impressos.",
     capa: "/assets/cases/olegario/foto-02.jpg",
+    w: 1024,
+    h: 1280,
     alt: "Olegário Caso 02",
   },
   {
@@ -80,8 +96,10 @@ const projetos = [
     nome: "Vimeo · Vídeos",
     categoria: "Video",
     categoriaLabel: "Audiovisual",
-    desc: "Canal com vídeos publicitários e motion design.",
+    desc: "32 vídeos publicitários, reels e motion design.",
     capa: "/assets/thumbs/vimeo-addlife.jpg",
+    w: 640,
+    h: 360,
     alt: "Vimeo Vídeos",
   },
   {
@@ -89,8 +107,10 @@ const projetos = [
     nome: "YouTube · Canal",
     categoria: "Video",
     categoriaLabel: "Conteúdo",
-    desc: "Tutoriais, making-of e cases de projeto.",
+    desc: "14 vídeos: cases, Novembro Azul, noite italiana e tutoriais.",
     capa: "/assets/thumbs/yt-addlife.jpg",
+    w: 480,
+    h: 360,
     alt: "YouTube Canal",
   },
 ];
@@ -142,14 +162,11 @@ export default function Portfolio({ onOpenModal }) {
               className="portfolio-card reveal"
               onClick={() => onOpenModal(projeto.id)}
             >
-              <div className="portfolio-card__image">
-                <img
-                  src={projeto.capa}
-                  alt={projeto.alt}
-                  loading="lazy"
-                  width="600"
-                  height="450"
-                />
+              <div
+                className="portfolio-card__image"
+                style={{ aspectRatio: `${projeto.w} / ${projeto.h}` }}
+              >
+                <img src={projeto.capa} alt={projeto.alt} loading="lazy" />
                 <div className="portfolio-card__overlay">
                   <span className="portfolio-card__view">Ver projeto →</span>
                 </div>
