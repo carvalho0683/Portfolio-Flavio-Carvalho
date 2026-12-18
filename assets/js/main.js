@@ -293,11 +293,6 @@
     fullPlayer.addEventListener("cancel", fecharVideoFullscreen);
   }
 
-  /* Remove players inline antigos (se ainda existirem no HTML) */
-  document.querySelectorAll(".videos-player").forEach(function (p) {
-    p.hidden = true;
-  });
-
   /* Tecla Esc: fecha player fullscreen, depois tela cheia do modal */
   document.addEventListener("keydown", function (e) {
     if (e.key === "Escape") {
