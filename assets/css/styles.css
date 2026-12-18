@@ -1077,22 +1077,6 @@ dialog.modal-projeto::backdrop {
   align-self: flex-start;
 }
 
-.modal__video {
-  width: 100%;
-  height: auto;
-  aspect-ratio: 16 / 9;
-  background: var(--ink);
-  border-radius: 14px;
-  overflow: hidden;
-  margin: 16px 0;
-}
-
-.modal__video iframe {
-  width: 100%;
-  height: 100%;
-  display: block;
-}
-
 @keyframes modalRise {
   from {
     opacity: 0;
